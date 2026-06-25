@@ -1477,21 +1477,128 @@
             font-weight: 600;
         }
 
-        /* Responsive UI Overrides */
-        @media(max-width: 1024px) {
-            .categories-grid { grid-template-columns: repeat(2, 1fr); }
-            .why-us-grid { grid-template-columns: 1fr; gap: 20px; }
+        /* ===== RESPONSIVE — MOBILE FIRST ===== */
+
+        /* Hide drawer-toggle on desktop, show on mobile */
+        .drawer-toggle-btn { display: none; }
+
+        /* ── Tablet (≤1024px) ── */
+        @media (max-width: 1024px) {
+            .mui-grid { padding: 0 20px; }
+            .categories-grid { grid-template-columns: repeat(3, 1fr); }
+            .why-us-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
             .instructors-grid { grid-template-columns: repeat(2, 1fr); }
-            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .ai-tutor-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
-        @media(max-width: 768px) {
+        /* ── Mobile (≤768px) ── */
+        @media (max-width: 768px) {
+            /* AppBar */
+            .drawer-toggle-btn { display: flex; }
             .header-nav-links { display: none; }
-            .trust-container { flex-direction: column; text-align: center; }
-            .path-steps { grid-template-columns: 1fr; }
-            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-            .ai-tutor-container { grid-template-columns: 1fr; }
+            .header-right .mui-btn:not(:last-child) { display: none; }
+
+            /* Subheader */
+            .subheader-list { gap: 8px; padding: 0 14px; }
+
+            /* Hero */
+            .mui-hero { padding: 48px 0 36px; }
+            .hero-title { font-size: 28px; line-height: 1.3; }
+            .hero-subtitle { font-size: 15px; }
+            .hero-ctas { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .hero-ctas .mui-btn { width: 100%; text-align: center; }
+
+            /* Trust strip */
+            .trust-container { flex-direction: column; gap: 14px; text-align: center; }
+            .trust-logos { flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+            /* Sections */
+            .section-padding { padding: 48px 0; }
+            .mui-grid { padding: 0 16px; }
+            .section-title { font-size: 22px; }
+
+            /* Categories */
+            .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+            /* Courses */
+            .courses-grid { grid-template-columns: 1fr; gap: 16px; }
+
+            /* Paths */
+            .path-steps { grid-template-columns: 1fr; gap: 12px; }
+
+            /* Why Us */
+            .why-us-grid { grid-template-columns: 1fr; gap: 14px; }
+
+            /* Instructors */
+            .instructors-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+            /* Metrics */
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+            /* Community Banner */
+            .community-banner { flex-direction: column; gap: 20px; text-align: center; }
+            .community-banner .mui-btn { width: 100%; }
+
+            /* AI Tutor */
+            .ai-tutor-container { grid-template-columns: 1fr; gap: 20px; }
+
+            /* Pricing */
+            .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
+
+            /* Newsletter */
+            .newsletter-form { flex-direction: column; gap: 10px; }
+            .newsletter-form input { width: 100%; }
+            .newsletter-form button { width: 100%; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        }
+
+        /* ── Small Mobile (≤480px) ── */
+        @media (max-width: 480px) {
+            /* Header */
+            .logo-container span { font-size: 16px; }
+            .header-right .mui-btn { display: none; }
+
+            /* Hero */
+            .mui-hero { padding: 36px 0 28px; }
+            .hero-title { font-size: 22px; }
+            .hero-subtitle { font-size: 13px; }
+
+            /* Sections */
+            .section-padding { padding: 36px 0; }
+            .mui-grid { padding: 0 12px; }
+            .section-title { font-size: 20px; }
+            .section-subtitle { font-size: 13px; }
+
+            /* Categories */
+            .categories-grid { grid-template-columns: 1fr; }
+
+            /* Instructors */
+            .instructors-grid { grid-template-columns: 1fr; }
+
+            /* Metrics */
+            .metrics-grid { grid-template-columns: 1fr; }
+
+            /* Footer */
             .footer-grid { grid-template-columns: 1fr; }
+
+            /* Why us */
+            .why-us-grid { grid-template-columns: 1fr; }
+
+            /* Testimonials */
+            .testimonials-grid { grid-template-columns: 1fr; }
+
+            /* Pricing */
+            .pricing-grid { grid-template-columns: 1fr; }
+
+            /* Certification Partners */
+            .partners-grid { grid-template-columns: repeat(2, 1fr); }
+
+            /* Community */
+            .community-stats { flex-direction: column; gap: 8px; }
         }
     </style>
 </head>

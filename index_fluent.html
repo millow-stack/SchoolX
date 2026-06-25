@@ -1269,21 +1269,175 @@
             border-bottom: 2px solid var(--input-focus);
         }
 
-        /* Responsive overrides */
-        @media(max-width: 1024px) {
-            .categories-grid { grid-template-columns: repeat(2, 1fr); }
-            .why-us-grid { grid-template-columns: 1fr; gap: 20px; }
+        /* ===== RESPONSIVE — MOBILE FIRST ===== */
+
+        /* Hamburger Button (hidden on desktop) */
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: var(--border-radius);
+            transition: background var(--transition-speed);
+            align-items: center;
+            justify-content: center;
+        }
+        .hamburger-btn:hover { background-color: var(--sidebar-hover); }
+
+        /* Mobile Nav Dropdown */
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            background-color: var(--bg-level2);
+            border-bottom: 1px solid var(--stroke-secondary);
+            padding: 12px 0;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            box-shadow: var(--shadow-md);
+        }
+        .mobile-nav.open { display: flex; }
+        .mobile-nav-link {
+            display: block;
+            padding: 12px 24px;
+            font-size: 15px;
+            color: var(--fg-primary);
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            transition: background var(--transition-speed);
+        }
+        .mobile-nav-link:hover { background-color: var(--sidebar-hover); color: var(--brand-primary-base); }
+        .mobile-nav-divider { height: 1px; background-color: var(--stroke-secondary); margin: 6px 0; }
+
+        /* ── Tablet (≤1024px) ── */
+        @media (max-width: 1024px) {
+            .fluent-grid { padding: 0 20px; }
+            .categories-grid { grid-template-columns: repeat(3, 1fr); }
+            .why-us-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
             .instructors-grid { grid-template-columns: repeat(2, 1fr); }
-            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .ai-tutor-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
-        @media(max-width: 768px) {
+        /* ── Mobile (≤768px) ── */
+        @media (max-width: 768px) {
+            /* Header */
+            .fluent-header { position: relative; padding: 0 14px; }
             .header-menu { display: none; }
-            .trust-container { flex-direction: column; text-align: center; }
-            .path-steps { grid-template-columns: 1fr; }
-            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-            .ai-tutor-container { grid-template-columns: 1fr; }
+            .hamburger-btn { display: flex; }
+            .header-right .fluent-btn { display: none; }
+            .header-right .fluent-btn:last-child { display: inline-flex; padding: 6px 14px; font-size: 12px; }
+
+            /* Subheader */
+            .subheader-list { gap: 10px; padding: 0 14px; }
+
+            /* Hero */
+            .fluent-hero { padding: 48px 0 36px; }
+            .hero-title { font-size: 28px; line-height: 1.3; }
+            .hero-subtitle { font-size: 15px; }
+            .hero-search-wrapper { flex-direction: row; }
+            .hero-ctas { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .hero-ctas .fluent-btn { width: 100%; text-align: center; }
+
+            /* Trust strip */
+            .trust-container { flex-direction: column; gap: 14px; text-align: center; }
+            .trust-logos { flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+            /* Sections */
+            .section-padding { padding: 48px 0; }
+            .fluent-grid { padding: 0 16px; }
+            .section-title { font-size: 22px; }
+
+            /* Categories */
+            .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+            /* Courses */
+            .courses-grid { grid-template-columns: 1fr; gap: 16px; }
+
+            /* Paths */
+            .path-steps { grid-template-columns: 1fr; gap: 12px; }
+            .mui-tabs-wrapper, .fluent-tabs-wrapper { gap: 6px; }
+
+            /* Why Us */
+            .why-us-grid { grid-template-columns: 1fr; gap: 14px; }
+
+            /* Instructors */
+            .instructors-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+            /* Metrics */
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+            /* Community Banner */
+            .community-banner { flex-direction: column; gap: 20px; text-align: center; }
+            .community-banner .fluent-btn { width: 100%; }
+
+            /* AI Tutor */
+            .ai-tutor-container { grid-template-columns: 1fr; gap: 20px; }
+
+            /* Pricing */
+            .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
+
+            /* Newsletter */
+            .newsletter-form { flex-direction: column; gap: 10px; }
+            .newsletter-form input { width: 100%; }
+            .newsletter-form button { width: 100%; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        }
+
+        /* ── Small Mobile (≤480px) ── */
+        @media (max-width: 480px) {
+            /* Header */
+            .logo-container span { font-size: 16px; }
+
+            /* Hero */
+            .fluent-hero { padding: 36px 0 28px; }
+            .hero-title { font-size: 22px; }
+            .hero-subtitle { font-size: 13px; }
+
+            /* Sections */
+            .section-padding { padding: 36px 0; }
+            .fluent-grid { padding: 0 12px; }
+            .section-title { font-size: 20px; }
+            .section-subtitle { font-size: 13px; }
+
+            /* Categories */
+            .categories-grid { grid-template-columns: 1fr; }
+
+            /* Instructors */
+            .instructors-grid { grid-template-columns: 1fr; }
+
+            /* Metrics */
+            .metrics-grid { grid-template-columns: 1fr; }
+
+            /* Footer */
             .footer-grid { grid-template-columns: 1fr; }
+
+            /* Why us */
+            .why-us-grid { grid-template-columns: 1fr; }
+
+            /* Testimonials */
+            .testimonials-grid { grid-template-columns: 1fr; }
+
+            /* Pricing */
+            .pricing-grid { grid-template-columns: 1fr; }
+
+            /* Certification Partners */
+            .partners-grid { grid-template-columns: repeat(2, 1fr); }
+
+            /* Community */
+            .community-stats { flex-direction: column; gap: 8px; }
         }
     </style>
 </head>
@@ -1327,6 +1481,9 @@
         </div>
 
         <div class="header-right">
+            <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileNav()" title="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
             <button class="theme-toggle-btn" id="themeToggle" title="Toggle Dark/Light Mode">
                 <i class="fa-solid fa-moon"></i>
             </button>
@@ -1334,6 +1491,21 @@
             <button class="fluent-btn btn-primary" onclick="openModal('signup')">Join Free</button>
         </div>
     </header>
+
+    <!-- Mobile Navigation Dropdown -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="#" class="mobile-nav-link">Computer Science</a>
+        <a href="#" class="mobile-nav-link">Artificial Intelligence</a>
+        <a href="#" class="mobile-nav-link">Web Technologies</a>
+        <a href="#" class="mobile-nav-link">Data Science</a>
+        <div class="mobile-nav-divider"></div>
+        <a href="#" class="mobile-nav-link">Micro-credentials</a>
+        <a href="#" class="mobile-nav-link">Executive Certifications</a>
+        <a href="#" class="mobile-nav-link">University Degrees</a>
+        <div class="mobile-nav-divider"></div>
+        <a href="#" class="mobile-nav-link" onclick="openModal('signin')">Sign In</a>
+        <a href="#" class="mobile-nav-link" onclick="openModal('signup')">Join Free →</a>
+    </nav>
 
     <!-- 1b. Subheader Category Ribbon -->
     <nav class="fluent-subheader">
@@ -1958,6 +2130,23 @@
 
 <!-- Interactive JS Logic -->
 <script>
+    // Mobile Nav Toggle (Fluent)
+    function toggleMobileNav() {
+        const nav = document.getElementById('mobileNav');
+        const btn = document.getElementById('hamburgerBtn');
+        const isOpen = nav.classList.toggle('open');
+        btn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    }
+    // Close mobile nav on outside click
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('mobileNav');
+        const btn = document.getElementById('hamburgerBtn');
+        if (nav && nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+            nav.classList.remove('open');
+            btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        }
+    });
+
     // Subheader category tab active selector
     function selectSubheaderTab(event, element) {
         event.preventDefault();
