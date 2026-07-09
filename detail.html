@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Growth Loop Course Details - Trust, proof, curriculum, and SDE credentials." name="description"/>
+<title>Growth Loop | Program Details</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        :root {
+            /* Colors */
+            --brand-primary-base: #1E3A8A;
+            --brand-primary-hover: #1E40AF;
+            --brand-primary-fg: #FFFFFF;
+            --brand-secondary-base: #2563EB;
+            --brand-secondary-fg: #FFFFFF;
+            --brand-premium-base: #D4A017;
+            --brand-premium-hover: #B8860B;
+            --brand-success-base: #15803D;
+
+            --bg-level1: #FAFAF7;
+            --bg-level2: #F5F5F0;
+            --bg-level3: #FFFFFF;
+            --bg-level4: #F3F4F6;
+            --fg-primary: #111827;
+            --fg-secondary: #374151;
+            --fg-tertiary: #6B7280;
+            --stroke-primary: #D6D3D1;
+            --stroke-secondary: #E7E5E4;
+
+            --sidebar-bg: #111827;
+            --sidebar-hover: #1F2937;
+            --sidebar-text: #F9FAFB;
+            --card-shadow: rgba(17, 24, 39, 0.08);
+            --border-radius: 4px;
+            --font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+            --transition-speed: 0.15s;
+            --header-height: 54px;
+        }
+
+        body.dark {
+            --bg-level1: #0B1120;
+            --bg-level2: #111827;
+            --bg-level3: #1F2937;
+            --bg-level4: #374151;
+            --fg-primary: #F9FAFB;
+            --fg-secondary: #CBD5E1;
+            --fg-tertiary: #94A3B8;
+            --stroke-primary: #374151;
+            --stroke-secondary: #475569;
+            --brand-primary-base: #3B82F6;
+            --brand-premium-base: #EAB308;
+            --card-shadow: rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-level1);
+            color: var(--fg-primary);
+            line-height: 1.5;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        a {
+            color: var(--brand-secondary-base);
+            text-decoration: none;
+        }
+
+        .fluent-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        /* Header */
+        .fluent-header {
+            height: var(--header-height);
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--stroke-primary);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--sidebar-text);
+        }
+        .logo-icon {
+            color: var(--brand-premium-base);
+            font-size: 24px;
+        }
+
+        .theme-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--sidebar-text);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+        }
+        .theme-toggle-btn:hover { background-color: var(--sidebar-hover); }
+
+        .fluent-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-family);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            border: 1px solid transparent;
+            outline: none;
+            width: 100%;
+            gap: 8px;
+        }
+        .btn-primary {
+            background-color: var(--brand-primary-base);
+            color: var(--brand-primary-fg);
+        }
+        .btn-primary:hover { background-color: var(--brand-primary-hover); }
+        .btn-premium {
+            background-color: var(--brand-premium-base);
+            color: var(--brand-premium-fg);
+        }
+        .btn-premium:hover { background-color: var(--brand-premium-hover); }
+        .btn-secondary {
+            background-color: transparent;
+            border-color: var(--stroke-primary);
+            color: var(--fg-primary);
+        }
+        .btn-secondary:hover { background-color: var(--bg-level4); }
+
+        /* CourseHero Banner */
+        .course-hero {
+            background: linear-gradient(135deg, var(--brand-primary-base) 0%, #0f172a 100%);
+            color: #FFFFFF;
+            padding: 48px 0;
+            border-bottom: 1px solid var(--stroke-secondary);
+        }
+
+        .breadcrumbs {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 16px;
+        }
+        .breadcrumbs a {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.25;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .meta-rating {
+            color: var(--brand-premium-base);
+            font-weight: 700;
+        }
+
+        /* Detail Page Grid Layout */
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 32px;
+            padding: 40px 0;
+        }
+
+        /* Left column segments */
+        .main-column {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .detail-section {
+            background-color: var(--bg-level3);
+            border: 1px solid var(--stroke-secondary);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: 0 2px 8px var(--card-shadow);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--brand-primary-base);
+            padding-left: 12px;
+        }
+
+        /* Outcomes grid */
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .outcome-item {
+            display: flex;
+            gap: 10px;
+            font-size: 14px;
+        }
+        .outcome-icon {
+            color: var(--brand-success-base);
+            margin-top: 3px;
+        }
+
+        /* Syllabus Accordion */
+        .syllabus-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .syllabus-module {
+            border: 1px solid var(--stroke-secondary);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        .module-header {
+            width: 100%;
+            background-color: var(--bg-level2);
+            padding: 16px 20px;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--fg-primary);
+            cursor: pointer;
+            text-align: left;
+        }
+        .module-header:hover {
+            background-color: var(--bg-level4);
+        }
+        .module-body {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out, padding 0.2s ease-out;
+            background-color: var(--bg-level3);
+        }
+        .lesson-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 14px 0;
+            font-size: 14px;
+        }
+        .lesson-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--fg-secondary);
+        }
+
+        /* Instructor Profile */
+        .instructor-card-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .instructor-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-color: var(--bg-level4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: var(--brand-primary-base);
+            border: 2px solid var(--stroke-primary);
+            flex-shrink: 0;
+        }
+        .instructor-name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .instructor-subtitle {
+            font-size: 13px;
+            color: var(--fg-tertiary);
+            margin-bottom: 8px;
+        }
+        .instructor-bio {
+            font-size: 14px;
+            color: var(--fg-secondary);
+        }
+
+        /* Review aggregates */
+        .reviews-summary {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .rating-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--brand-primary-base);
+            text-align: center;
+        }
+        .rating-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+        }
+        .bar-track {
+            height: 8px;
+            background-color: var(--bg-level4);
+            border-radius: 4px;
+            flex: 1;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background-color: #D4A017;
+            border-radius: 4px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--stroke-secondary);
+            padding: 16px 0;
+        }
+        .faq-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--fg-primary);
+            cursor: pointer;
+            text-align: left;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out, padding 0.2s ease-out;
+            color: var(--fg-secondary);
+            font-size: 14px;
+        }
+
+        /* Right Column (Sticky Enrollment Sidebar) */
+        .sidebar-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .sticky-sidebar-card {
+            position: sticky;
+            top: 74px;
+            background-color: var(--bg-level3);
+            border: 1px solid var(--stroke-secondary);
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 24px var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .preview-video-container {
+            height: 180px;
+            background-color: #1e293b;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #FFFFFF;
+        }
+        .preview-video-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+        .play-btn-overlay {
+            position: absolute;
+            font-size: 48px;
+            color: #FFFFFF;
+            opacity: 0.9;
+            transition: transform 0.2s;
+        }
+        .preview-video-container:hover .play-btn-overlay {
+            transform: scale(1.1);
+        }
+        .preview-label {
+            position: absolute;
+            bottom: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .enroll-card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pricing-box {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .current-price {
+            font-size: 28px;
+            font-weight: 800;
+        }
+        .old-price {
+            font-size: 16px;
+            text-decoration: line-through;
+            color: var(--fg-tertiary);
+        }
+        .discount-pct {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--brand-success-base);
+        }
+
+        .enroll-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13px;
+            margin: 8px 0;
+            color: var(--fg-secondary);
+        }
+        .enroll-bullets li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .enroll-bullets i {
+            color: var(--brand-primary-base);
+        }
+
+        /* Mock Video Preview Modal */
+        .video-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .video-modal-content {
+            width: 90%;
+            max-width: 640px;
+            background-color: #000000;
+            position: relative;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .close-modal-btn {
+            position: absolute;
+            top: -36px;
+            right: 0;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Responsive details */
+        @media (max-width: 768px) {
+            .detail-layout {
+                grid-template-columns: 1fr;
+            }
+            .outcomes-grid {
+                grid-template-columns: 1fr;
+            }
+            .sticky-sidebar-card {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+<!-- Ergonomics Guidelines -->
+<link href="ergonomics.css" rel="stylesheet"/>
+<script src="ergonomics.js"></script>
+<link href="public/manifest.json" rel="manifest"/><script src="public/pwa.js"></script></head>
+<body>
+<header class="fluent-header">
+<div class="header-left">
+<a class="logo-container" href="index.html">
+<i class="fa-solid fa-graduation-cap logo-icon"></i>
+<span style="color:#ffffff;">Growth Loop</span>
+</a>
+<ul class="header-menu">
+<li><a class="header-menu-link" href="explore.html">Explore</a></li>
+<li><a class="header-menu-link" href="#">Programs</a></li>
+<li><a class="header-menu-link" href="#">Enterprise</a></li>
+<li><a class="header-menu-link" href="dashboard/student.html">Dashboard</a></li>
+<li><a class="header-menu-link" href="dashboard/instructor.html">Instructor</a></li>
+</ul>
+</div>
+<div class="header-right">
+<button class="theme-toggle-btn" id="themeToggle" title="Toggle Dark/Light Mode">
+<i class="fa-solid fa-moon"></i>
+</button>
+<button class="fluent-btn btn-secondary" onclick="window.location.href='dashboard/student.html'" style="border-color: #FFFFFF; color: #FFFFFF;">Sign In</button>
+</div>
+</header>
+<!-- Course Hero Section -->
+<section class="course-hero">
+<div class="fluent-grid">
+<div class="breadcrumbs">
+<a href="index.html">Home</a> &gt; <a href="explore.html">Courses</a> &gt; <span id="breadCourseName">Program Name</span>
+</div>
+<h1 class="hero-title" id="heroTitle">Generative AI Master Program - Live</h1>
+<p class="hero-desc" id="heroDesc">Master generative AI frameworks, Large Language Models (LLMs), prompt engineering, and visual synthesis models through live interactive hybrid classrooms.</p>
+<div class="hero-meta">
+<div class="hero-meta-item">
+<span class="meta-rating" id="heroRating">★★★★★ 4.9</span>
+</div>
+<div class="hero-meta-item">
+<i class="fa-solid fa-user-group"></i> <span id="heroStudents">86k+</span> Enrolled Learners
+                </div>
+<div class="hero-meta-item">
+<i class="fa-solid fa-certificate"></i> Verified Credential Eligible
+                </div>
+</div>
+</div>
+</section>
+<!-- Main Grid Content -->
+<main class="fluent-grid">
+<div class="detail-layout">
+<!-- Left main column: Trust, Proof, Syllabus -->
+<div class="main-column">
+<!-- Learning Outcomes (Trust) -->
+<section class="detail-section">
+<h2 class="section-title">What You Will Learn</h2>
+<div class="outcomes-grid" id="outcomesGrid">
+<div class="outcome-item">
+<i class="fa-solid fa-check outcome-icon"></i>
+<span>Develop Large Language Model agents using LangChain, AutoGen, and LangGraph.</span>
+</div>
+<div class="outcome-item">
+<i class="fa-solid fa-check outcome-icon"></i>
+<span>Fine-tune weights of Open Source LLMs (Llama-3, Mistral) on custom datasets.</span>
+</div>
+<div class="outcome-item">
+<i class="fa-solid fa-check outcome-icon"></i>
+<span>Design high-performance Retrieval Augmented Generation (RAG) vector index setups.</span>
+</div>
+<div class="outcome-item">
+<i class="fa-solid fa-check outcome-icon"></i>
+<span>Build enterprise applications with 100% test coverage and sandbox security constraints.</span>
+</div>
+</div>
+</section>
+<!-- About Course -->
+<section class="detail-section">
+<h2 class="section-title">About This Program</h2>
+<p style="font-size:14px; color:var(--fg-secondary); line-height:1.6; margin-bottom:16px;">
+                        This certified premium hybrid learning program blends self-paced advanced algorithmic deep dives with live virtual interactive classrooms. Mentored by senior engineering leads from elite tech organizations, you will gain hands-on expertise building production-ready architectures.
+                    </p>
+<p style="font-size:14px; color:var(--fg-secondary); line-height:1.6;">
+                        You will work on weekly graded coding assessments running inside custom browser sandbox containers, followed by direct SDE-1/2 code reviews. Upon completion, secure credits valid at global partner universities.
+                    </p>
+</section>
+<!-- Syllabus / Curriculum Accordion (Curriculum) -->
+<section class="detail-section">
+<h2 class="section-title">Program Curriculum</h2>
+<div class="syllabus-accordion" id="syllabusAccordion">
+<!-- Module 1 -->
+<div class="syllabus-module">
+<button class="module-header" onclick="toggleModule(this)">
+<span>Module 1: Foundations &amp; Core Setup</span>
+<i class="fa-solid fa-chevron-down"></i>
+</button>
+<div class="module-body">
+<ul class="lesson-list">
+<li class="lesson-item">
+<span>1.1 Program Overview &amp; Local Environments</span>
+<span>45 mins</span>
+</li>
+<li class="lesson-item">
+<span>1.2 Core Data Flow &amp; Algorithmic Thinking</span>
+<span>1 hr 15 mins</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Module 2 -->
+<div class="syllabus-module">
+<button class="module-header" onclick="toggleModule(this)">
+<span>Module 2: In-Depth Technical Implementation</span>
+<i class="fa-solid fa-chevron-down"></i>
+</button>
+<div class="module-body">
+<ul class="lesson-list">
+<li class="lesson-item">
+<span>2.1 Intermediate Architectural Layers</span>
+<span>1 hr 30 mins</span>
+</li>
+<li class="lesson-item">
+<span>2.2 Optimization &amp; Complexity Bounds</span>
+<span>2 hrs</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Module 3 -->
+<div class="syllabus-module">
+<button class="module-header" onclick="toggleModule(this)">
+<span>Module 3: Advanced Systems &amp; Live Labs</span>
+<i class="fa-solid fa-chevron-down"></i>
+</button>
+<div class="module-body">
+<ul class="lesson-list">
+<li class="lesson-item">
+<span>3.1 Multi-Agent Networks &amp; Concurrency</span>
+<span>2 hrs 15 mins</span>
+</li>
+<li class="lesson-item">
+<span>3.2 Production Scaling &amp; Cloud Sandbox</span>
+<span>1 hr 45 mins</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Requirements -->
+<section class="detail-section">
+<h2 class="section-title">Prerequisites &amp; Requirements</h2>
+<ul id="requirementsList" style="list-style:inside; font-size:14px; color:var(--fg-secondary); display:flex; flex-direction:column; gap:8px; padding-left:8px;">
+<li>Working knowledge of programming logic (Python, C++, or JavaScript).</li>
+<li>Basic understanding of data structures (arrays, hash maps, complexity analysis).</li>
+<li>No prior AI/synthesis expertise is required; we cover fundamentals in week 1.</li>
+</ul>
+</section>
+<!-- Instructor Info -->
+<section class="detail-section">
+<h2 class="section-title">Instructor &amp; Mentor</h2>
+<div class="instructor-card-info">
+<div class="instructor-avatar" id="instAvatar">
+<i class="fa-solid fa-user-gear"></i>
+</div>
+<div>
+<h3 class="instructor-name" id="instName">Dr. Sarah Jenkins</h3>
+<p class="instructor-subtitle" id="instTitle">Former Principal SDE Lead, Google AI Team</p>
+<p class="instructor-bio">SARAH holds a PhD in computer science from Stanford University. Having spearheaded several semantic search initiatives at Google, she currently advises global companies on building deep-learning architectures.</p>
+</div>
+</div>
+</section>
+<!-- Reviews (Proof) -->
+<section class="detail-section">
+<h2 class="section-title">Student Reviews &amp; Feedback</h2>
+<div class="reviews-summary">
+<div>
+<div class="rating-number" id="ratingNum">4.9</div>
+<div style="color:#D4A017; font-weight:700; text-align:center; font-size:14px;">★★★★★</div>
+<div style="font-size:11px; color:var(--fg-tertiary); text-align:center; margin-top:4px;">Program Rating</div>
+</div>
+<div class="rating-bars">
+<div class="bar-item">
+<span>5 stars</span>
+<div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
+<span style="color:var(--fg-tertiary); width:30px; text-align:right;">88%</span>
+</div>
+<div class="bar-item">
+<span>4 stars</span>
+<div class="bar-track"><div class="bar-fill" style="width: 10%;"></div></div>
+<span style="color:var(--fg-tertiary); width:30px; text-align:right;">10%</span>
+</div>
+<div class="bar-item">
+<span>3 stars</span>
+<div class="bar-track"><div class="bar-fill" style="width: 2%;"></div></div>
+<span style="color:var(--fg-tertiary); width:30px; text-align:right;">2%</span>
+</div>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:16px; border-top:1px solid var(--stroke-secondary); padding-top:20px;">
+<div style="font-size:14px;">
+<div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:4px;">
+<span>Arjun P. <span style="font-weight:normal; font-size:12px; color:var(--fg-tertiary);">- SDE2 at Microsoft</span></span>
+<span style="color:#D4A017;">★★★★★</span>
+</div>
+<p style="color:var(--fg-secondary); font-style:italic;">"The live labs and code reviews were outstanding. I applied prompt chaining architectures built in class directly to a feature rollout at work!"</p>
+</div>
+</div>
+</section>
+<!-- FAQs -->
+<section class="detail-section">
+<h2 class="section-title">Frequently Asked Questions</h2>
+<div class="faq-item">
+<button class="faq-trigger" onclick="toggleFaq(this)">
+<span>Are the capstone credentials transferable to credit?</span>
+<i class="fa-solid fa-plus"></i>
+</button>
+<div class="faq-answer">
+<p style="padding-top:10px;">Yes! All capstones qualify for credit transfers with co-credentialed university partners. Our academic advisers assist with transcript generation.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-trigger" onclick="toggleFaq(this)">
+<span>What happens if I miss a live virtual classroom?</span>
+<i class="fa-solid fa-plus"></i>
+</button>
+<div class="faq-answer">
+<p style="padding-top:10px;">All virtual classrooms are live-recorded and posted to the student learning classroom within 2 hours, alongside session transcriptions and sandbox files.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right column: Floating Purchase Card -->
+<div class="sidebar-column">
+<div class="sticky-sidebar-card">
+<!-- Preview video block -->
+<div class="preview-video-container" onclick="openVideoModal()">
+<img alt="Video preview placeholder" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600"/>
+<i class="fa-solid fa-circle-play play-btn-overlay"></i>
+<span class="preview-label">Preview Course Syllabus</span>
+</div>
+<div class="enroll-card-body">
+<div class="pricing-box">
+<span class="current-price" id="currPrice">$299</span>
+<span class="old-price" id="oldPrice">$599</span>
+<span class="discount-pct" id="discountPct">50% OFF</span>
+</div>
+<div style="font-size:12px; color:var(--brand-success-base); font-weight:600;">
+<i class="fa-solid fa-clock"></i> Limited promotion tier: 2 days left
+                        </div>
+<button class="fluent-btn btn-premium" onclick="window.location.href='learn.html'" style="font-weight:700;">ENROLL IN COURSE</button>
+<button class="fluent-btn btn-secondary" onclick="alert('Added to wishlist!')">Add to wishlist</button>
+<ul class="enroll-bullets">
+<li><i class="fa-solid fa-video"></i> 24 hours of interactive lessons</li>
+<li><i class="fa-solid fa-laptop-code"></i> Live browser coding labs</li>
+<li><i class="fa-solid fa-user-shield"></i> 1:1 SDE code validation</li>
+<li><i class="fa-solid fa-award"></i> Certified credentials diploma</li>
+</ul>
+<div style="font-size:11px; text-align:center; color:var(--fg-tertiary); border-top:1px solid var(--stroke-secondary); padding-top:12px; margin-top:4px;">
+                            30-day money-back guarantee. No hidden terms.
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mock Video Modal -->
+<div class="video-modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+<div class="video-modal-content">
+<button class="close-modal-btn" onclick="closeVideoModal(event)"><i class="fa-solid fa-xmark"></i></button>
+<div style="text-align:center; padding: 20px;">
+<i class="fa-solid fa-circle-play" style="font-size: 64px; color: var(--brand-premium-base); margin-bottom:12px;"></i>
+<h3>Growth Loop Course Overview Trailer</h3>
+<p style="font-size:14px; opacity:0.8; margin-top:8px;">[Mock Video Stream Player - Introduction &amp; Syllabus Overview]</p>
+</div>
+</div>
+</div>
+<!-- JS Logic -->
+<script>
+        // Mock Course Database (synchronized)
+        let courseDatabase = {};
+    let activeCourseId = 1;
+
+        // Dark/Light Theme
+        const body = document.body;
+        const themeToggleBtn = document.getElementById('themeToggle');
+        
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark');
+            themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        }
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            if (body.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            }
+        });
+
+        // Load Course details from ID
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const courseId = parseInt(params.get('id')) || 1;
+            
+            fetch(`api/courses/${courseId}`)
+                .then(res => {
+                    if (!res.ok) throw new Error('Course not found');
+                    return res.json();
+                })
+                .then(course => {
+                    course.desc = course.description || course.desc || '';
+                    courseDatabase[courseId] = course;
+                    activeCourseId = courseId;
+                    populateCourseDetails(course);
+                })
+                .catch(err => {
+                    console.error('Error loading course details:', err);
+                    alert('Failed to load course details from database: ' + err.message);
+                });
+        });
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function populateCourseDetails(course) {
+            document.getElementById('breadCourseName').textContent = course.title;
+            document.getElementById('heroTitle').textContent = course.title;
+            document.getElementById('heroDesc').textContent = course.desc;
+            document.getElementById('heroRating').innerHTML = `★ ★ ★ ★ ★ ${course.rating || '0.0'}`;
+            document.getElementById('ratingNum').textContent = course.rating || '0.0';
+            document.getElementById('heroStudents').textContent = course.students || '0';
+            
+            document.getElementById('currPrice').textContent = course.priceText || (course.price == 0 ? 'Free' : '$' + course.price);
+            document.getElementById('oldPrice').textContent = course.oldPriceText || '';
+            document.getElementById('discountPct').textContent = course.discount || '';
+
+            document.getElementById('instName').textContent = course.instName || 'Anika Patel';
+            document.getElementById('instTitle').textContent = course.instTitle || 'Growth Loop Instructor';
+            
+            const instIcon = course.instIcon || 'fa-user-gear';
+            document.getElementById('instAvatar').innerHTML = `<i class="fa-solid ${instIcon}"></i>`;
+            
+            // Render outcomes
+            const outcomesGrid = document.getElementById('outcomesGrid');
+            if (outcomesGrid) {
+                if (course.outcomes && course.outcomes.length > 0) {
+                    outcomesGrid.innerHTML = course.outcomes.map(out => `
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-check outcome-icon"></i>
+                            <span>${escapeHtml(out)}</span>
+                        </div>
+                    `).join('');
+                } else {
+                    outcomesGrid.innerHTML = `
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-check outcome-icon"></i>
+                            <span>Master the core concepts of this curriculum step-by-step.</span>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Render requirements
+            const requirementsList = document.getElementById('requirementsList');
+            if (requirementsList) {
+                if (course.requirements && course.requirements.length > 0) {
+                    requirementsList.innerHTML = course.requirements.map(req => `
+                        <li>${escapeHtml(req)}</li>
+                    `).join('');
+                } else {
+                    requirementsList.innerHTML = `
+                        <li>No prior experience required; we cover fundamentals in week 1.</li>
+                    `;
+                }
+            }
+            
+            // Render syllabus modules
+            const syllabusAccordion = document.getElementById('syllabusAccordion');
+            if (syllabusAccordion && course.modules) {
+                syllabusAccordion.innerHTML = course.modules.map((m, idx) => {
+                    const lessonsHtml = (m.lessons || []).map(l => `
+                        <li class="lesson-item">
+                            <span>${escapeHtml(l.title)}</span>
+                            <span>${escapeHtml(l.duration || '10:00')}</span>
+                        </li>
+                    `).join('');
+                    
+                    return `
+                        <div class="syllabus-module">
+                            <button class="module-header" onclick="toggleModule(this)">
+                                <span>Module ${idx + 1}: ${escapeHtml(m.title)}</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="module-body">
+                                <ul class="lesson-list">
+                                    ${lessonsHtml}
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+        // Syllabus accordions
+        function toggleModule(btn) {
+            const body = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            if (body.style.maxHeight) {
+                body.style.maxHeight = null;
+                body.style.paddingTop = null;
+                icon.className = "fa-solid fa-chevron-down";
+            } else {
+                body.style.maxHeight = body.scrollHeight + "px";
+                body.style.paddingTop = "10px";
+                icon.className = "fa-solid fa-chevron-up";
+            }
+        }
+
+        // FAQ accordion
+        function toggleFaq(btn) {
+            const ans = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            if (ans.style.maxHeight) {
+                ans.style.maxHeight = null;
+                ans.style.paddingTop = null;
+                icon.className = "fa-solid fa-plus";
+            } else {
+                ans.style.maxHeight = ans.scrollHeight + "px";
+                ans.style.paddingTop = "10px";
+                icon.className = "fa-solid fa-minus";
+            }
+        }
+
+        // Video modal
+        function openVideoModal() {
+            document.getElementById('videoModal').style.display = 'flex';
+        }
+        function closeVideoModal(e) {
+            if (e.target.id === 'videoModal' || e.target.classList.contains('close-modal-btn') || e.target.closest('.close-modal-btn')) {
+                document.getElementById('videoModal').style.display = 'none';
+            }
+        }
+
+        // Purchase redirection
+        function handlePurchase() {
+            alert('Welcome! Launching your learning workspace...');
+            window.location.href = `learn.html?id=${activeCourseId}`;
+        }
+    </script>
+</body>
+</html>

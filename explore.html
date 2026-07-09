@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Growth Loop - Explore Premium Academic Courses &amp; Degrees. Filter and scan SDE certifications." name="description"/>
+<title>Growth Loop | Explore Programs &amp; Courses</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        :root {
+            /* Brand */
+            --brand-primary-base: #1E3A8A;
+            --brand-primary-hover: #1E40AF;
+            --brand-primary-pressed: #172554;
+            --brand-primary-fg: #FFFFFF;
+            --brand-secondary-base: #2563EB;
+            --brand-secondary-hover: #1D4ED8;
+            --brand-secondary-pressed: #1E40AF;
+            --brand-secondary-fg: #FFFFFF;
+            --brand-premium-base: #D4A017;
+            --brand-premium-hover: #B8860B;
+            --brand-premium-pressed: #9A6C00;
+            --brand-premium-fg: #111827;
+
+            /* Neutral Light */
+            --bg-level1: #FAFAF7;
+            --bg-level2: #F5F5F0;
+            --bg-level3: #FFFFFF;
+            --bg-level4: #F3F4F6;
+            --fg-primary: #111827;
+            --fg-secondary: #374151;
+            --fg-tertiary: #6B7280;
+            --fg-disabled: #9CA3AF;
+            --stroke-primary: #D6D3D1;
+            --stroke-secondary: #E7E5E4;
+
+            --sidebar-bg: #111827;
+            --sidebar-hover: #1F2937;
+            --sidebar-active: #1E3A8A;
+            --sidebar-text: #F9FAFB;
+
+            --card-shadow: rgba(17, 24, 39, 0.08);
+            --input-border: #D6D3D1;
+            --input-focus: #2563EB;
+            --font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+            --border-radius: 4px;
+            --transition-speed: 0.15s;
+            --header-height: 54px;
+        }
+
+        body.dark {
+            --bg-level1: #0B1120;
+            --bg-level2: #111827;
+            --bg-level3: #1F2937;
+            --bg-level4: #374151;
+            --fg-primary: #F9FAFB;
+            --fg-secondary: #CBD5E1;
+            --fg-tertiary: #94A3B8;
+            --fg-disabled: #64748B;
+            --stroke-primary: #374151;
+            --stroke-secondary: #475569;
+            --brand-primary-base: #3B82F6;
+            --brand-premium-base: #EAB308;
+            --card-shadow: rgba(0, 0, 0, 0.25);
+            --input-border: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-level1);
+            color: var(--fg-primary);
+            line-height: 1.5;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        a {
+            color: var(--brand-secondary-base);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .fluent-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        /* Header Navbar */
+        .fluent-header {
+            height: var(--header-height);
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--stroke-primary);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--sidebar-text);
+        }
+        .logo-icon {
+            color: var(--brand-premium-base);
+            font-size: 24px;
+        }
+
+        .header-menu {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            margin-left: 24px;
+        }
+
+        .header-menu-link {
+            padding: 8px 14px;
+            color: var(--sidebar-text);
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+        }
+        .header-menu-link:hover {
+            background-color: var(--sidebar-hover);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--sidebar-text);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+        }
+        .theme-toggle-btn:hover { background-color: var(--sidebar-hover); }
+
+        .fluent-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-family);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            border: 1px solid transparent;
+            outline: none;
+            gap: 8px;
+        }
+        .btn-primary {
+            background-color: var(--brand-primary-base);
+            color: var(--brand-primary-fg);
+        }
+        .btn-primary:hover { background-color: var(--brand-primary-hover); }
+        .btn-secondary {
+            background-color: transparent;
+            border-color: var(--brand-primary-base);
+            color: var(--brand-primary-base);
+        }
+        .btn-secondary:hover { background-color: var(--bg-level4); }
+
+        /* Explore Layout wrapper */
+        .explore-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 24px;
+            padding: 30px 0;
+        }
+
+        /* Filter Sidebar */
+        .filter-sidebar {
+            background-color: var(--bg-level3);
+            border: 1px solid var(--stroke-secondary);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: fit-content;
+            box-shadow: 0 2px 8px var(--card-shadow);
+        }
+
+        .filter-title {
+            font-size: 16px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--stroke-secondary);
+            padding-bottom: 8px;
+            margin-bottom: 4px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-group-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--fg-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .filter-option input[type="checkbox"],
+        .filter-option input[type="radio"] {
+            cursor: pointer;
+            accent-color: var(--brand-primary-base);
+        }
+
+        /* Main Content Search Results */
+        .results-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Search & Sorting Bar */
+        .search-sort-bar {
+            background-color: var(--bg-level3);
+            border: 1px solid var(--stroke-secondary);
+            border-radius: var(--border-radius);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: 0 2px 8px var(--card-shadow);
+        }
+
+        .search-input-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+        .search-field {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            font-size: 14px;
+            border: 1px solid var(--input-border);
+            border-radius: var(--border-radius);
+            outline: none;
+            background-color: var(--bg-level3);
+            color: var(--fg-primary);
+        }
+        .search-field:focus {
+            border-bottom: 2px solid var(--input-focus);
+        }
+        .search-box-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--fg-tertiary);
+        }
+
+        .sort-select {
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid var(--input-border);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-level3);
+            color: var(--fg-primary);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .results-info {
+            font-size: 14px;
+            color: var(--fg-tertiary);
+        }
+
+        /* Course Grid Layout */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* CourseCard styling */
+        .course-card {
+            background-color: var(--bg-level3);
+            border: 1px solid var(--stroke-secondary);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 8px var(--card-shadow);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: all var(--transition-speed);
+        }
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img-box {
+            height: 140px;
+            background-color: var(--bg-level4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius);
+            margin: -20px -20px 16px -20px;
+            overflow: hidden;
+            font-size: 40px;
+            color: var(--brand-primary-base);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--fg-tertiary);
+        }
+
+        .card-rating {
+            color: #D4A017;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--fg-primary);
+            margin: 10px 0;
+            line-height: 1.3;
+            min-height: 42px;
+        }
+
+        .difficulty-badge {
+            font-size: 10px;
+            background-color: var(--bg-level4);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--fg-secondary);
+            align-self: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            border-top: 1px solid var(--stroke-secondary);
+            padding-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .course-price {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* Pagination Bar */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .page-btn {
+            background-color: var(--bg-level3);
+            border: 1px solid var(--stroke-primary);
+            padding: 8px 14px;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+        .page-btn:hover {
+            background-color: var(--bg-level4);
+        }
+        .page-btn.active {
+            background-color: var(--brand-primary-base);
+            color: var(--brand-primary-fg);
+            border-color: var(--brand-primary-base);
+        }
+
+        /* Mobile Filter Dialog */
+        .mobile-filter-bar {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-level3);
+            padding: 12px 16px;
+            border: 1px solid var(--stroke-secondary);
+            border-radius: var(--border-radius);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .explore-layout {
+                grid-template-columns: 220px 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .explore-layout {
+                grid-template-columns: 1fr;
+            }
+            .filter-sidebar {
+                display: none;
+            }
+            .mobile-filter-bar {
+                display: flex;
+            }
+            .filter-sidebar.open {
+                display: flex;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 1100;
+                border-radius: 0;
+                overflow-y: auto;
+            }
+        }
+    </style>
+<!-- Ergonomics Guidelines -->
+<link href="ergonomics.css" rel="stylesheet"/>
+<script src="ergonomics.js"></script>
+<link href="public/manifest.json" rel="manifest"/><script src="public/pwa.js"></script></head>
+<body>
+<header class="fluent-header">
+<div class="header-left">
+<a class="logo-container" href="index.html">
+<i class="fa-solid fa-graduation-cap logo-icon"></i>
+<span style="color:#ffffff;">Growth Loop</span>
+</a>
+<ul class="header-menu">
+<li><a class="header-menu-link" href="explore.html">Explore</a></li>
+<li><a class="header-menu-link" href="#">Programs</a></li>
+<li><a class="header-menu-link" href="#">Enterprise</a></li>
+<li><a class="header-menu-link" href="dashboard/student.html">Dashboard</a></li>
+<li><a class="header-menu-link" href="dashboard/instructor.html">Instructor</a></li>
+</ul>
+</div>
+<div class="header-right">
+<button class="theme-toggle-btn" id="themeToggle" title="Toggle Dark/Light Mode">
+<i class="fa-solid fa-moon"></i>
+</button>
+<button class="fluent-btn btn-secondary" onclick="window.location.href='dashboard/student.html'" style="border-color: #FFFFFF; color: #FFFFFF;">Sign In</button>
+</div>
+</header>
+<main class="fluent-grid">
+<!-- Mobile Filter Button Bar -->
+<div class="mobile-filter-bar" style="margin-top: 20px;">
+<span style="font-weight:600;">Filters</span>
+<button class="fluent-btn btn-secondary" onclick="toggleMobileFilters()">
+<i class="fa-solid fa-filter"></i> Toggle Filter Panel
+            </button>
+</div>
+<div class="explore-layout">
+<!-- FilterSidebar -->
+<aside class="filter-sidebar" id="filterSidebar">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<h3 class="filter-title">Filters</h3>
+<button class="fluent-btn btn-secondary" id="closeFilterBtn" onclick="toggleMobileFilters()" style="display:none; padding:4px 8px;">Close</button>
+</div>
+<!-- Category -->
+<div class="filter-group">
+<span class="filter-group-title">Category</span>
+<label class="filter-option">
+<input name="category" onchange="applyFilters()" type="checkbox" value="ai"/> Artificial Intelligence
+                    </label>
+<label class="filter-option">
+<input name="category" onchange="applyFilters()" type="checkbox" value="cs"/> Computer Science
+                    </label>
+<label class="filter-option">
+<input name="category" onchange="applyFilters()" type="checkbox" value="web"/> Web Technologies
+                    </label>
+<label class="filter-option">
+<input name="category" onchange="applyFilters()" type="checkbox" value="data"/> Data Science
+                    </label>
+</div>
+<!-- Difficulty -->
+<div class="filter-group">
+<span class="filter-group-title">Difficulty</span>
+<label class="filter-option">
+<input name="difficulty" onchange="applyFilters()" type="checkbox" value="Beginner"/> Beginner
+                    </label>
+<label class="filter-option">
+<input name="difficulty" onchange="applyFilters()" type="checkbox" value="Intermediate"/> Intermediate
+                    </label>
+<label class="filter-option">
+<input name="difficulty" onchange="applyFilters()" type="checkbox" value="Advanced"/> Advanced
+                    </label>
+</div>
+<!-- Price -->
+<div class="filter-group">
+<span class="filter-group-title">Price Tier</span>
+<label class="filter-option">
+<input checked="" name="price" onchange="applyFilters()" type="radio" value="all"/> All Prices
+                    </label>
+<label class="filter-option">
+<input name="price" onchange="applyFilters()" type="radio" value="free"/> Free Tier Only
+                    </label>
+<label class="filter-option">
+<input name="price" onchange="applyFilters()" type="radio" value="paid"/> Premium / Paid
+                    </label>
+</div>
+<!-- Ratings -->
+<div class="filter-group">
+<span class="filter-group-title">Ratings</span>
+<label class="filter-option">
+<input checked="" name="rating" onchange="applyFilters()" type="radio" value="all"/> Any Rating
+                    </label>
+<label class="filter-option">
+<input name="rating" onchange="applyFilters()" type="radio" value="4.8"/> 4.8 &amp; Up
+                    </label>
+<label class="filter-option">
+<input name="rating" onchange="applyFilters()" type="radio" value="4.6"/> 4.6 &amp; Up
+                    </label>
+</div>
+</aside>
+<!-- Search Results Panel -->
+<section class="results-panel">
+<!-- Sorting & Search Bar -->
+<div class="search-sort-bar">
+<div class="search-input-box">
+<input class="search-field" id="mainSearch" oninput="applyFilters()" placeholder="Search courses, tags, keywords..." type="text"/>
+<i class="fa-solid fa-magnifying-glass search-box-icon"></i>
+</div>
+<select class="sort-select" id="sortOption" onchange="applyFilters()">
+<option value="relevance">Sort: Relevance</option>
+<option value="rating">Sort: Highest Rated</option>
+<option value="price-low">Sort: Price (Low to High)</option>
+<option value="price-high">Sort: Price (High to Low)</option>
+</select>
+</div>
+<div class="results-info">
+                    Showing <span id="displayedCount">0</span> of <span id="totalCount">0</span> SDE Learning Courses
+                </div>
+<!-- Grid of Course Cards -->
+<div class="courses-grid" id="coursesGrid">
+<!-- Dynamic rendering -->
+</div>
+<!-- Pagination -->
+<div class="pagination-container">
+<button class="page-btn"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+<button class="page-btn active">1</button>
+<button class="page-btn">2</button>
+<button class="page-btn">Next <i class="fa-solid fa-chevron-right"></i></button>
+</div>
+</section>
+</div>
+</main>
+<!-- JS Filter & Rendering Logic -->
+<script>
+        let courseDatabase = [];
+
+        // Dark/Light Mode Toggling (fluent variant)
+        const body = document.body;
+        const themeToggleBtn = document.getElementById('themeToggle');
+        
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark');
+            themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            if (body.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            }
+        });
+
+        // Mobile Filter Toggle
+        function toggleMobileFilters() {
+            const sidebar = document.getElementById('filterSidebar');
+            const closeBtn = document.getElementById('closeFilterBtn');
+            sidebar.classList.toggle('open');
+            if (sidebar.classList.contains('open')) {
+                closeBtn.style.display = 'block';
+            } else {
+                closeBtn.style.display = 'none';
+            }
+        }
+
+        // Apply filters & sort
+        function applyFilters() {
+            const searchVal = document.getElementById('mainSearch').value.toLowerCase().trim();
+            const sortVal = document.getElementById('sortOption').value;
+
+            // Checked Categories
+            const categoriesChecked = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+            // Checked Difficulties
+            const difficultiesChecked = Array.from(document.querySelectorAll('input[name="difficulty"]:checked')).map(cb => cb.value);
+            // Price selection
+            const priceSelected = document.querySelector('input[name="price"]:checked').value;
+            // Rating selection
+            const ratingSelected = document.querySelector('input[name="rating"]:checked').value;
+
+            // Perform filtering
+            let filteredCourses = courseDatabase.filter(course => {
+                // Search term
+                if (searchVal && !course.title.toLowerCase().includes(searchVal)) return false;
+                // Category
+                if (categoriesChecked.length > 0 && !categoriesChecked.includes(course.category)) return false;
+                // Difficulty
+                if (difficultiesChecked.length > 0 && !difficultiesChecked.includes(course.difficulty)) return false;
+                // Price
+                if (priceSelected === 'free' && course.priceVal !== 0) return false;
+                if (priceSelected === 'paid' && course.priceVal === 0) return false;
+                // Rating
+                if (ratingSelected !== 'all') {
+                    const minRating = parseFloat(ratingSelected);
+                    if (course.rating < minRating) return false;
+                }
+                return true;
+            });
+
+            // Sorting
+            if (sortVal === 'rating') {
+                filteredCourses.sort((a, b) => b.rating - a.rating);
+            } else if (sortVal === 'price-low') {
+                filteredCourses.sort((a, b) => a.priceVal - b.priceVal);
+            } else if (sortVal === 'price-high') {
+                filteredCourses.sort((a, b) => b.priceVal - a.priceVal);
+            }
+
+            renderCourses(filteredCourses);
+        }
+
+        // Render cards
+        function renderCourses(courses) {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = '';
+
+            document.getElementById('displayedCount').textContent = courses.length;
+            document.getElementById('totalCount').textContent = courseDatabase.length;
+
+            if (courses.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--fg-tertiary);">No courses match your active filter settings.</div>`;
+                return;
+            }
+
+            courses.forEach(course => {
+                const card = document.createElement('div');
+                card.classList.add('course-card');
+                card.innerHTML = `
+                    <div class="card-img-box">
+                        <i class="fa-solid ${course.icon}"></i>
+                    </div>
+                    <div class="card-meta">
+                        <span class="card-rating">★★★★★ ${course.rating}</span>
+                        <span>${course.students} Students</span>
+                    </div>
+                    <h3 class="card-title">${course.title}</h3>
+                    <span class="difficulty-badge">${course.difficulty}</span>
+                    <div class="card-footer">
+                        <span class="course-price">${course.priceText}</span>
+                        <button class="fluent-btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="window.location.href='detail.html?id=${course.id}'">View Details</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Initialize state from URL params
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch('api/courses')
+                .then(res => res.ok ? res.json() : [])
+                .then(data => {
+                    const approved = data.filter(c => c.status === 'approved' || c.status === 'Published');
+                    courseDatabase = approved.map(c => ({
+                        id: parseInt(c.id),
+                        title: c.title,
+                        desc: c.description || c.desc || '',
+                        category: c.category || c.category_code || '',
+                        difficulty: c.difficulty || 'Beginner',
+                        rating: parseFloat(c.rating || 0),
+                        students: c.students || '0',
+                        priceVal: parseFloat(c.price || 0),
+                        priceText: c.priceText || c.price_text || 'Free',
+                        oldPriceText: c.oldPriceText || c.old_price_text || '',
+                        discount: c.discount || '',
+                        isPremium: c.isPremium == 1 || c.isPremium === true || c.is_premium == 1,
+                        isFree: c.isFree == 1 || c.isFree === true || c.is_free == 1,
+                        icon: c.icon || 'fa-book',
+                        instName: c.instName || '',
+                        instTitle: c.instTitle || '',
+                        instIcon: c.instIcon || 'fa-user-gear'
+                    }));
+                    
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const initialQuery = urlParams.get('q');
+                    if (initialQuery) {
+                        document.getElementById('mainSearch').value = initialQuery;
+                    }
+                    applyFilters();
+                })
+                .catch(err => {
+                    console.error('Error loading courses:', err);
+                    courseDatabase = [];
+                    applyFilters();
+                });
+        });
+        });
+        });
+        });
+    </script>
+</body>
+</html>

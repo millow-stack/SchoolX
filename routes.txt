@@ -1,0 +1,79 @@
+/
+├── home
+├── explore
+├── categories
+├── course/:id
+├── instructors
+├── pricing
+├── about
+├── blog
+├── certificate/verify/:id
+└── auth
+    ├── login
+    ├── register
+    ├── forgot-password
+    └── reset-password
+
+/dashboard
+├── overview
+├── my-courses
+├── wishlist
+├── certificates
+├── goals
+├── notes
+├── discussions
+├── calendar
+├── downloads
+├── settings
+├── profile
+├── ContinueLearning
+├── StatsOverview
+├── CourseProgressGrid
+├── GoalTracker
+├── CalendarWidget
+├── StreakWidget
+├── CertificateGallery
+├── RecentActivity
+├── RecommendationsPanel
+
+/learn/:courseId
+├── player
+├── curriculum
+├── notes
+├── transcript
+├── quiz
+├── assignments
+├── resources
+├── discussion
+├── completion
+├── CourseCard
+├── CourseHero
+├── CurriculumAccordion
+├── LessonCard
+├── CoursePreviewVideo
+├── InstructorCard
+├── RatingSummary
+├── ReviewCard
+├── LearningOutcomes
+├── Requirements
+│   └── CertificateBadge
+
+/instructor
+├── dashboard
+├── courses
+├── create-course
+├── analytics
+├── students
+├── earnings
+└── settings
+
+/admin
+├── dashboard
+├── users
+├── instructors
+├── courses
+├── categories
+├── moderation
+├── finance
+├── analytics
+└── system-settings
