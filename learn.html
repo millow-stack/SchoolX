@@ -565,7 +565,7 @@
 <!-- Ergonomics Guidelines -->
 <link href="ergonomics.css" rel="stylesheet"/>
 <script src="ergonomics.js"></script>
-<link href="public/manifest.json" rel="manifest"/><script src="public/pwa.js"></script></head>
+<link href="public/manifest.json" rel="manifest"/><script src="public/app.js"></script><script src="public/pwa.js"></script></head>
 <body>
 <div class="learn-container">
 <!-- ===== TOPBAR ===== -->
@@ -768,29 +768,15 @@
 </div>
 </div>
 <script>
-    let courseDatabase = {};
-    let courseNotes = {};
+    let activeCourseId = 1;
+    let activeLessonId = "";
+    let currentCourse = null;
+    let completedLessons = {};
     let quizAnswers = {};
     let quizSubmitted = false;
     let discussions = [];
     let isPlaying = false;
 
-    // Load from localStorage
-    function loadState() {
-        try {
-            const saved = JSON.parse(localStorage.getItem("growthloop_learn_state") || "{}");
-            completedLessons = saved.completedLessons || {};
-            courseNotes = saved.courseNotes || {};
-            discussions = saved.discussions || [];
-        } catch(e) { console.error(e); }
-    }
-    function saveState() {
-        localStorage.setItem("growthloop_learn_state", JSON.stringify({
-            completedLessons, courseNotes, discussions
-        }));
-    }
-
-    // ===== INIT =====
     window.addEventListener("DOMContentLoaded", () => {
         if (localStorage.getItem("theme") === "dark") {
             document.body.classList.add("dark");
@@ -798,179 +784,152 @@
         }
 
         const params = new URLSearchParams(window.location.search);
-        const id = parseInt(params.get("id")) || 1;
-        
-        fetch(`api/courses/${id}`)
-            .then(res => {
-                if (!res.ok) throw new Error('Course not found');
-                return res.json();
-            })
-            .then(course => {
-                // Ensure lessons have correct id format (e.g. "1-1")
-                course.modules = course.modules || [];
-                course.modules.forEach(m => {
-                    m.lessons = m.lessons || [];
-                    m.lessons.forEach(l => {
-                        if (l.lesson_key) {
-                            l.id = l.lesson_key;
-                        }
-                    });
-                });
-                
-                course.desc = course.description || course.desc || '';
-                
-                courseDatabase[id] = course;
-                activeCourseId = id;
-                
-                loadState();
-                
-                // Set first lesson as active
-                if (course.modules.length > 0 && course.modules[0].lessons.length > 0) {
-                    activeLessonId = course.modules[0].lessons[0].id;
-                }
-                
-                // Init discussions for this course if empty
-                if (!discussions.length) {
-                    discussions = [
-                        { id: 1, author: "Aarav S.", title: "Confused about attention mechanism", body: "Can someone explain multi-head attention vs self-attention in simpler terms?", time: "3 hours ago", replies: [
-                            { author: "Tutor Bot", text: "Self-attention computes relationships within one sequence. Multi-head attention runs several self-attention heads in parallel to capture different relationship patterns!" }
-                        ]},
-                        { id: 2, author: "Emily W.", title: "Lab environment setup issues on M2 Mac", body: "Getting compatibility errors with ChromaDB on Apple Silicon. Has anyone resolved this?", time: "Yesterday", replies: [] }
-                    ];
-                }
+        activeCourseId = parseInt(params.get("id"), 10) || 1;
+        currentCourse = GrowthLoopApp.getCourseById(activeCourseId);
 
-                // Setup note input listener
-                document.getElementById("courseNoteInput").addEventListener("input", (e) => {
-                    document.getElementById("noteCharCount").textContent = e.target.value.length + " characters";
-                });
+        if (!currentCourse) {
+            GrowthLoopApp.navigateTo("explore.html");
+            return;
+        }
 
-                renderAll();
-            })
-            .catch(err => {
-                console.error('Error loading course:', err);
-                alert('Failed to load course details from database: ' + err.message);
-            });
+        GrowthLoopApp.enrollInCourse(activeCourseId);
+        completedLessons = GrowthLoopApp.getCompletedLessons(activeCourseId);
+        discussions = GrowthLoopApp.getDiscussions(activeCourseId);
+
+        if (currentCourse.modules.length && currentCourse.modules[0].lessons.length) {
+            activeLessonId = currentCourse.modules[0].lessons[0].id;
+            document.getElementById("videoLessonTitle").textContent = currentCourse.modules[0].lessons[0].title;
+            document.getElementById("videoTimeLabel").textContent = "0:00 / " + currentCourse.modules[0].lessons[0].duration;
+        }
+
+        document.getElementById("courseNoteInput").addEventListener("input", (e) => {
+            document.getElementById("noteCharCount").textContent = e.target.value.length + " characters";
+        });
+
+        renderAll();
     });
 
     function renderAll() {
-        const course = courseDatabase[activeCourseId];
-        renderTopbar(course);
-        renderOverview(course);
-        renderCurriculum(course);
-        renderTranscript(course);
-        renderQuiz(course);
-        renderAssignments(course);
-        renderResources(course);
+        renderTopbar();
+        renderOverview();
+        renderCurriculum();
+        renderTranscript();
+        renderQuiz();
+        renderAssignments();
+        renderResources();
         renderDiscussion();
-        renderCompletion(course);
+        renderCompletion();
         loadNoteForCourse();
         updateProgress();
     }
 
-    // ===== THEME =====
     function toggleTheme() {
         const isDark = document.body.classList.toggle("dark");
         localStorage.setItem("theme", isDark ? "dark" : "light");
         document.getElementById("themeToggle").innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
     }
 
-    // ===== CURRICULUM SIDEBAR TOGGLE (mobile) =====
     function toggleCurriculumSidebar() {
         document.getElementById("curriculumSidebar").classList.toggle("open");
     }
 
-    // ===== TAB SWITCHING =====
     function switchTab(tab, btn) {
-        document.querySelectorAll(".learn-tab").forEach(t => t.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".learn-tab").forEach((tabButton) => tabButton.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById("panel-" + tab).classList.add("active");
     }
 
-    // ===== TOPBAR =====
-    function renderTopbar(course) {
-        document.getElementById("topbarCourseTitle").textContent = course.title;
+    function renderTopbar() {
+        document.getElementById("topbarCourseTitle").textContent = currentCourse.title;
+    }
+
+    function getProgressSummary() {
+        let total = 0;
+        let done = 0;
+        currentCourse.modules.forEach((module) => {
+            module.lessons.forEach((lesson) => {
+                total += 1;
+                if (completedLessons[lesson.id]) {
+                    done += 1;
+                }
+            });
+        });
+        return {
+            total: total,
+            done: done,
+            percent: total ? Math.round((done / total) * 100) : 0
+        };
     }
 
     function updateProgress() {
-        const course = courseDatabase[activeCourseId];
-        let total = 0, done = 0;
-        course.modules.forEach(m => m.lessons.forEach(l => {
-            total++;
-            if (completedLessons[l.id]) done++;
-        }));
-        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-        document.getElementById("topbarProgressFill").style.width = pct + "%";
-        document.getElementById("topbarProgressLabel").textContent = pct + "%";
-        document.getElementById("curriculumProgressLabel").textContent = done + "/" + total + " lessons";
+        const summary = getProgressSummary();
+        document.getElementById("topbarProgressFill").style.width = summary.percent + "%";
+        document.getElementById("topbarProgressLabel").textContent = summary.percent + "%";
+        document.getElementById("curriculumProgressLabel").textContent = summary.done + "/" + summary.total + " lessons";
     }
 
-    // ===== OVERVIEW =====
-    function renderOverview(course) {
-        document.getElementById("heroTitle").textContent = course.title;
-        document.getElementById("heroDesc").textContent = course.desc;
-        document.getElementById("heroRating").textContent = course.rating;
-        document.getElementById("heroStudents").textContent = course.students;
-        document.getElementById("instrName").textContent = course.instName;
-        document.getElementById("instrTitle").textContent = course.instTitle;
-        document.getElementById("instrAvatar").innerHTML = `<i class="fa-solid ${course.instIcon}"></i>`;
-        document.getElementById("ratingBigNum").textContent = course.rating;
+    function renderOverview() {
+        document.getElementById("heroTitle").textContent = currentCourse.title;
+        document.getElementById("heroDesc").textContent = currentCourse.description;
+        document.getElementById("heroRating").textContent = currentCourse.rating.toFixed(1);
+        document.getElementById("heroStudents").textContent = currentCourse.students;
+        document.getElementById("instrName").textContent = currentCourse.instName;
+        document.getElementById("instrTitle").textContent = currentCourse.instTitle;
+        document.getElementById("instrAvatar").innerHTML = `<i class="fa-solid ${currentCourse.instIcon}"></i>`;
+        document.getElementById("ratingBigNum").textContent = currentCourse.rating.toFixed(1);
 
-        // LearningOutcomes
-        document.getElementById("outcomesGrid").innerHTML = course.outcomes.map(o =>
-            `<div class="outcome-item"><i class="fa-solid fa-check"></i><span>${o}</span></div>`
+        document.getElementById("outcomesGrid").innerHTML = currentCourse.outcomes.map((outcome) =>
+            `<div class="outcome-item"><i class="fa-solid fa-check"></i><span>${GrowthLoopApp.escapeHtml(outcome)}</span></div>`
         ).join("");
 
-        // Requirements
-        document.getElementById("requirementsList").innerHTML = course.requirements.map(r =>
-            `<li><i class="fa-solid fa-circle-exclamation"></i> ${r}</li>`
+        document.getElementById("requirementsList").innerHTML = currentCourse.requirements.map((requirement) =>
+            `<li><i class="fa-solid fa-circle-exclamation"></i> ${GrowthLoopApp.escapeHtml(requirement)}</li>`
         ).join("");
 
-        // ReviewCards
-        document.getElementById("reviewCardsContainer").innerHTML = course.reviews.map(r => `
+        document.getElementById("reviewCardsContainer").innerHTML = currentCourse.reviews.map((review) => `
             <div class="review-card">
                 <div class="review-header">
-                    <span class="review-author">${r.author} <span style="font-weight:400; font-size:11px; color:var(--fg-tertiary);">— ${r.role}</span></span>
-                    <span class="review-date">${r.date}</span>
+                    <span class="review-author">${GrowthLoopApp.escapeHtml(review.author)} <span style="font-weight:400; font-size:11px; color:var(--fg-tertiary);">- ${GrowthLoopApp.escapeHtml(review.role)}</span></span>
+                    <span class="review-date">${GrowthLoopApp.escapeHtml(review.date)}</span>
                 </div>
-                <div class="review-rating">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
-                <p class="review-text">"${r.text}"</p>
+                <div class="review-rating">${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}</div>
+                <p class="review-text">"${GrowthLoopApp.escapeHtml(review.text)}"</p>
             </div>
         `).join("");
     }
 
-    // ===== CURRICULUM ACCORDION =====
-    function renderCurriculum(course) {
+    function renderCurriculum() {
         const container = document.getElementById("curriculumBody");
-        container.innerHTML = course.modules.map((mod, mi) => {
-            const lessonsHTML = mod.lessons.map(l => {
-                const isActive = l.id === activeLessonId;
-                const isCompleted = completedLessons[l.id];
+        container.innerHTML = currentCourse.modules.map((module, moduleIndex) => {
+            const lessonsHTML = module.lessons.map((lesson) => {
+                const isActive = lesson.id === activeLessonId;
+                const isCompleted = completedLessons[lesson.id];
                 return `
-                    <div class="lesson-card ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}" onclick="selectLesson('${l.id}')">
+                    <div class="lesson-card ${isActive ? "active" : ""} ${isCompleted ? "completed" : ""}" onclick="selectLesson('${lesson.id}')">
                         <span class="lesson-status-icon">
                             ${isCompleted ? '<i class="fa-solid fa-circle-check"></i>' : (isActive ? '<i class="fa-solid fa-circle-play"></i>' : '<i class="fa-regular fa-circle"></i>')}
                         </span>
                         <div class="lesson-info">
-                            <span class="lesson-title">${l.title}</span>
-                            <span class="lesson-duration"><i class="fa-solid fa-clock"></i> ${l.duration}</span>
+                            <span class="lesson-title">${GrowthLoopApp.escapeHtml(lesson.title)}</span>
+                            <span class="lesson-duration"><i class="fa-solid fa-clock"></i> ${GrowthLoopApp.escapeHtml(lesson.duration)}</span>
                         </div>
                     </div>
                 `;
             }).join("");
 
-            const completedCount = mod.lessons.filter(l => completedLessons[l.id]).length;
+            const completedCount = module.lessons.filter((lesson) => completedLessons[lesson.id]).length;
 
             return `
                 <div class="module-accordion">
                     <button class="module-header-btn" onclick="toggleModule(this)">
                         <div>
-                            <span>${mod.title}</span>
-                            <div class="module-meta">${completedCount}/${mod.lessons.length} lessons</div>
+                            <span>${GrowthLoopApp.escapeHtml(module.title)}</span>
+                            <div class="module-meta">${completedCount}/${module.lessons.length} lessons</div>
                         </div>
-                        <i class="fa-solid fa-chevron-down"></i>
+                        <i class="fa-solid ${moduleIndex === 0 ? "fa-chevron-up" : "fa-chevron-down"}"></i>
                     </button>
-                    <div class="module-body ${mi === 0 ? 'open' : ''}">
+                    <div class="module-body ${moduleIndex === 0 ? "open" : ""}">
                         ${lessonsHTML}
                     </div>
                 </div>
@@ -979,34 +938,41 @@
     }
 
     function toggleModule(btn) {
-        const body = btn.nextElementSibling;
+        const moduleBody = btn.nextElementSibling;
         const icon = btn.querySelector("i");
-        body.classList.toggle("open");
-        icon.className = body.classList.contains("open") ? "fa-solid fa-chevron-up" : "fa-solid fa-chevron-down";
+        moduleBody.classList.toggle("open");
+        icon.className = moduleBody.classList.contains("open") ? "fa-solid fa-chevron-up" : "fa-solid fa-chevron-down";
     }
 
     function selectLesson(lessonId) {
         activeLessonId = lessonId;
-        // Find lesson title
-        const course = courseDatabase[activeCourseId];
-        let lessonTitle = "";
-        course.modules.forEach(m => m.lessons.forEach(l => {
-            if (l.id === lessonId) lessonTitle = l.title;
-        }));
-        document.getElementById("videoLessonTitle").textContent = lessonTitle;
+        const lesson = currentCourse.modules.flatMap((module) => module.lessons).find((item) => item.id === lessonId);
+        if (lesson) {
+            document.getElementById("videoLessonTitle").textContent = lesson.title;
+            document.getElementById("videoTimeLabel").textContent = "0:00 / " + lesson.duration;
+        }
         isPlaying = false;
         document.getElementById("videoCtrlIcon").className = "fa-solid fa-play";
         document.getElementById("videoPlayBtn").querySelector("i").className = "fa-solid fa-play";
         document.getElementById("videoScrubberFill").style.width = "0%";
-        renderCurriculum(course);
+        renderCurriculum();
 
-        // Close curriculum sidebar on mobile
         if (window.innerWidth <= 768) {
             document.getElementById("curriculumSidebar").classList.remove("open");
         }
     }
 
-    // ===== VIDEO PLAYER =====
+    function markLessonComplete(lessonId) {
+        if (!lessonId || completedLessons[lessonId]) {
+            return;
+        }
+        completedLessons[lessonId] = true;
+        GrowthLoopApp.setLessonCompleted(activeCourseId, lessonId, true);
+        renderCurriculum();
+        renderCompletion();
+        updateProgress();
+    }
+
     function toggleVideoPlay() {
         isPlaying = !isPlaying;
         const ctrlIcon = document.getElementById("videoCtrlIcon");
@@ -1014,6 +980,7 @@
         if (isPlaying) {
             ctrlIcon.className = "fa-solid fa-pause";
             playBtnIcon.className = "fa-solid fa-pause";
+            markLessonComplete(activeLessonId);
         } else {
             ctrlIcon.className = "fa-solid fa-play";
             playBtnIcon.className = "fa-solid fa-play";
@@ -1026,36 +993,39 @@
         document.getElementById("videoScrubberFill").style.width = pct + "%";
     }
 
-    // ===== TRANSCRIPT =====
-    function renderTranscript(course) {
-        document.getElementById("transcriptContainer").innerHTML = course.transcript.map((t, i) => `
-            <div class="transcript-line ${i === 0 ? 'active' : ''}" onclick="seekToTranscript(${i})">
-                <span class="transcript-time">${t.time}</span>
-                <span class="transcript-text">${t.text}</span>
+    function renderTranscript() {
+        document.getElementById("transcriptContainer").innerHTML = currentCourse.transcript.map((line, index) => `
+            <div class="transcript-line ${index === 0 ? "active" : ""}" onclick="seekToTranscript(${index})">
+                <span class="transcript-time">${GrowthLoopApp.escapeHtml(line.time)}</span>
+                <span class="transcript-text">${GrowthLoopApp.escapeHtml(line.text)}</span>
             </div>
         `).join("");
     }
 
     function seekToTranscript(index) {
-        document.querySelectorAll(".transcript-line").forEach((el, i) => {
-            el.classList.toggle("active", i === index);
+        document.querySelectorAll(".transcript-line").forEach((line, lineIndex) => {
+            line.classList.toggle("active", lineIndex === index);
         });
     }
 
-    // ===== QUIZ =====
-    function renderQuiz(course) {
+    function renderQuiz() {
         quizAnswers = {};
         quizSubmitted = false;
         document.getElementById("quizResults").style.display = "none";
 
-        document.getElementById("quizContainer").innerHTML = course.quizzes.map((q, qi) => `
-            <div class="quiz-card" id="quiz-card-${qi}">
-                <div class="quiz-question">${qi + 1}. ${q.question}</div>
+        if (!currentCourse.quizzes.length) {
+            document.getElementById("quizContainer").innerHTML = '<div class="quiz-card">No quiz has been attached to this module yet.</div>';
+            return;
+        }
+
+        document.getElementById("quizContainer").innerHTML = currentCourse.quizzes.map((quiz, quizIndex) => `
+            <div class="quiz-card" id="quiz-card-${quizIndex}">
+                <div class="quiz-question">${quizIndex + 1}. ${GrowthLoopApp.escapeHtml(quiz.question)}</div>
                 <div class="quiz-options">
-                    ${q.options.map((opt, oi) => `
-                        <div class="quiz-option-btn" id="quiz-${qi}-${oi}" onclick="selectQuizOption(${qi}, ${oi})">
+                    ${quiz.options.map((option, optionIndex) => `
+                        <div class="quiz-option-btn" id="quiz-${quizIndex}-${optionIndex}" onclick="selectQuizOption(${quizIndex}, ${optionIndex})">
                             <span class="quiz-radio"></span>
-                            <span>${opt}</span>
+                            <span>${GrowthLoopApp.escapeHtml(option)}</span>
                         </div>
                     `).join("")}
                 </div>
@@ -1063,96 +1033,96 @@
         `).join("") + `
             <div class="quiz-actions">
                 <button class="fluent-btn btn-primary" onclick="submitQuiz()"><i class="fa-solid fa-paper-plane"></i> Submit Quiz</button>
-                <button class="fluent-btn btn-secondary" onclick="renderQuiz(courseDatabase[activeCourseId])"><i class="fa-solid fa-rotate"></i> Reset</button>
+                <button class="fluent-btn btn-secondary" onclick="renderQuiz()"><i class="fa-solid fa-rotate"></i> Reset</button>
             </div>
         `;
     }
 
-    function selectQuizOption(qi, oi) {
-        if (quizSubmitted) return;
-        quizAnswers[qi] = oi;
-        // Update UI
-        const course = courseDatabase[activeCourseId];
-        course.quizzes.forEach((q, i) => {
-            q.options.forEach((_, j) => {
-                const el = document.getElementById(`quiz-${i}-${j}`);
-                el.classList.toggle("selected", i === qi && j === oi);
-                if (i !== qi) return; // don't clear other questions
-                if (j !== oi) el.classList.remove("selected");
+    function selectQuizOption(quizIndex, optionIndex) {
+        if (quizSubmitted) {
+            return;
+        }
+        quizAnswers[quizIndex] = optionIndex;
+        currentCourse.quizzes.forEach((quiz, currentQuizIndex) => {
+            quiz.options.forEach((_, currentOptionIndex) => {
+                const element = document.getElementById(`quiz-${currentQuizIndex}-${currentOptionIndex}`);
+                element.classList.toggle("selected", currentQuizIndex === quizIndex && currentOptionIndex === optionIndex);
+                if (currentQuizIndex === quizIndex && currentOptionIndex !== optionIndex) {
+                    element.classList.remove("selected");
+                }
             });
         });
     }
 
     function submitQuiz() {
-        if (quizSubmitted) return;
+        if (quizSubmitted) {
+            return;
+        }
         quizSubmitted = true;
-        const course = courseDatabase[activeCourseId];
         let correct = 0;
 
-        course.quizzes.forEach((q, qi) => {
-            const selected = quizAnswers[qi];
-            q.options.forEach((_, oi) => {
-                const el = document.getElementById(`quiz-${qi}-${oi}`);
-                el.classList.remove("selected");
-                if (oi === q.correct) {
-                    el.classList.add("correct");
-                } else if (oi === selected && oi !== q.correct) {
-                    el.classList.add("incorrect");
+        currentCourse.quizzes.forEach((quiz, quizIndex) => {
+            const selected = quizAnswers[quizIndex];
+            quiz.options.forEach((_, optionIndex) => {
+                const element = document.getElementById(`quiz-${quizIndex}-${optionIndex}`);
+                element.classList.remove("selected");
+                if (optionIndex === quiz.correct) {
+                    element.classList.add("correct");
+                } else if (optionIndex === selected && optionIndex !== quiz.correct) {
+                    element.classList.add("incorrect");
                 }
             });
-            if (selected === q.correct) correct++;
+            if (selected === quiz.correct) {
+                correct += 1;
+            }
         });
 
         document.getElementById("quizResults").style.display = "block";
-        document.getElementById("quizScoreText").textContent = `You scored ${correct}/${course.quizzes.length} (${Math.round(correct / course.quizzes.length * 100)}%)`;
+        document.getElementById("quizScoreText").textContent = `You scored ${correct}/${currentCourse.quizzes.length} (${Math.round((correct / currentCourse.quizzes.length) * 100)}%)`;
     }
 
-    // ===== ASSIGNMENTS =====
-    function renderAssignments(course) {
-        document.getElementById("assignmentsContainer").innerHTML = course.assignments.map((a, i) => `
+    function renderAssignments() {
+        document.getElementById("assignmentsContainer").innerHTML = currentCourse.assignments.map((assignment, index) => `
             <div class="assignment-card">
                 <div class="assignment-info">
-                    <h4>${a.title}</h4>
-                    <p>${a.desc}</p>
-                    <p style="margin-top:4px;"><strong>Due:</strong> ${a.due}</p>
+                    <h4>${GrowthLoopApp.escapeHtml(assignment.title)}</h4>
+                    <p>${GrowthLoopApp.escapeHtml(assignment.desc)}</p>
+                    <p style="margin-top:4px;"><strong>Due:</strong> ${GrowthLoopApp.escapeHtml(assignment.due)}</p>
                 </div>
                 <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-                    <span class="badge ${a.status === 'submitted' ? 'badge-success' : 'badge-warning'}">${a.status}</span>
-                    ${a.status === 'pending' ? `<button class="fluent-btn btn-primary" style="font-size:11px; padding:4px 10px;" onclick="submitAssignment(${i})">Submit</button>` : ''}
+                    <span class="badge ${assignment.status === "submitted" ? "badge-success" : "badge-warning"}">${assignment.status}</span>
+                    ${assignment.status === "pending" ? `<button class="fluent-btn btn-primary" style="font-size:11px; padding:4px 10px;" onclick="submitAssignment(${index})">Submit</button>` : ""}
                 </div>
             </div>
         `).join("");
     }
 
     function submitAssignment(index) {
-        const course = courseDatabase[activeCourseId];
-        course.assignments[index].status = "submitted";
-        renderAssignments(course);
+        currentCourse.assignments[index].status = "submitted";
+        renderAssignments();
         alert("Assignment submitted successfully!");
     }
 
-    // ===== RESOURCES =====
-    function renderResources(course) {
-        document.getElementById("resourcesTableBody").innerHTML = course.resources.map(r => `
+    function renderResources() {
+        document.getElementById("resourcesTableBody").innerHTML = currentCourse.resources.map((resource) => `
             <tr>
-                <td><strong>${r.name}</strong></td>
-                <td><span class="badge badge-info">${r.type}</span></td>
-                <td>${r.size}</td>
-                <td><button class="fluent-btn btn-secondary" style="padding:2px 8px; font-size:11px;" onclick="alert('Downloading: ${r.name}')"><i class="fa-solid fa-download"></i> Download</button></td>
+                <td><strong>${GrowthLoopApp.escapeHtml(resource.name)}</strong></td>
+                <td><span class="badge badge-info">${GrowthLoopApp.escapeHtml(resource.type)}</span></td>
+                <td>${GrowthLoopApp.escapeHtml(resource.size)}</td>
+                <td><button class="fluent-btn btn-secondary" style="padding:2px 8px; font-size:11px;" onclick="alert('Downloading: ${GrowthLoopApp.escapeHtml(resource.name)}')"><i class="fa-solid fa-download"></i> Download</button></td>
             </tr>
         `).join("");
     }
 
-    // ===== NOTES =====
     function loadNoteForCourse() {
-        const note = courseNotes[activeCourseId] || "";
+        const note = GrowthLoopApp.getCourseNote(activeCourseId);
         document.getElementById("courseNoteInput").value = note;
         document.getElementById("noteCharCount").textContent = note.length + " characters";
     }
 
     function saveCourseNote() {
-        courseNotes[activeCourseId] = document.getElementById("courseNoteInput").value;
-        saveState();
+        const note = document.getElementById("courseNoteInput").value;
+        GrowthLoopApp.setCourseNote(activeCourseId, note);
         alert("Note saved!");
     }
 
@@ -1165,29 +1135,37 @@
         link.click();
     }
 
-    // ===== DISCUSSION =====
+    function persistDiscussions() {
+        GrowthLoopApp.setDiscussions(activeCourseId, discussions);
+    }
+
     function renderDiscussion() {
         const container = document.getElementById("discussionContainer");
-        container.innerHTML = discussions.map(d => {
-            const repliesHTML = d.replies.map(r => `
+        if (!discussions.length) {
+            container.innerHTML = '<div class="disc-thread"><p class="disc-body">No discussion threads yet. Start the first one.</p></div>';
+            return;
+        }
+
+        container.innerHTML = discussions.map((thread) => {
+            const repliesHTML = thread.replies.map((reply) => `
                 <div class="disc-reply">
-                    <div class="disc-reply-author">${r.author}</div>
-                    <div>${r.text}</div>
+                    <div class="disc-reply-author">${GrowthLoopApp.escapeHtml(reply.author)}</div>
+                    <div>${GrowthLoopApp.escapeHtml(reply.text)}</div>
                 </div>
             `).join("");
             return `
                 <div class="disc-thread">
                     <div class="disc-thread-header">
-                        <span class="disc-author">${d.author} <span style="font-weight:400; color:var(--fg-tertiary); font-size:11px;">asked</span></span>
-                        <span class="disc-time">${d.time}</span>
+                        <span class="disc-author">${GrowthLoopApp.escapeHtml(thread.author)} <span style="font-weight:400; color:var(--fg-tertiary); font-size:11px;">asked</span></span>
+                        <span class="disc-time">${GrowthLoopApp.escapeHtml(thread.time)}</span>
                     </div>
-                    <h4 style="font-size:14px; font-weight:700; margin-bottom:6px;">${d.title}</h4>
-                    <p class="disc-body">${d.body}</p>
+                    <h4 style="font-size:14px; font-weight:700; margin-bottom:6px;">${GrowthLoopApp.escapeHtml(thread.title)}</h4>
+                    <p class="disc-body">${GrowthLoopApp.escapeHtml(thread.body)}</p>
                     <div class="disc-replies">
                         ${repliesHTML}
                         <div class="disc-reply-box">
-                            <input type="text" class="disc-reply-input" id="reply-input-${d.id}" placeholder="Write a reply...">
-                            <button class="fluent-btn btn-primary" style="padding:4px 10px; font-size:11px;" onclick="addDiscReply(${d.id})">Reply</button>
+                            <input type="text" class="disc-reply-input" id="reply-input-${thread.id}" placeholder="Write a reply...">
+                            <button class="fluent-btn btn-primary" style="padding:4px 10px; font-size:11px;" onclick="addDiscReply(${thread.id})">Reply</button>
                         </div>
                     </div>
                 </div>
@@ -1197,42 +1175,43 @@
 
     function addDiscReply(id) {
         const input = document.getElementById("reply-input-" + id);
-        if (!input.value.trim()) return;
-        const thread = discussions.find(d => d.id === id);
+        if (!input.value.trim()) {
+            return;
+        }
+        const thread = discussions.find((item) => item.id === id);
         if (thread) {
             thread.replies.push({ author: "You", text: input.value.trim() });
             input.value = "";
-            saveState();
+            persistDiscussions();
             renderDiscussion();
         }
     }
 
-    function openNewDiscussionModal() { document.getElementById("newDiscModal").classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function openNewDiscussionModal() {
+        document.getElementById("newDiscModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+    }
 
     function handleNewDiscussion(e) {
         e.preventDefault();
         const title = document.getElementById("discTitleInput").value.trim();
         const body = document.getElementById("discBodyInput").value.trim();
-        const newId = discussions.length > 0 ? Math.max(...discussions.map(d => d.id)) + 1 : 1;
-        discussions.unshift({ id: newId, author: "You", title, body, time: "Just now", replies: [] });
+        const newId = discussions.length ? Math.max(...discussions.map((thread) => thread.id)) + 1 : 1;
+        discussions.unshift({ id: newId, author: "You", title: title, body: body, time: "Just now", replies: [] });
         document.getElementById("discTitleInput").value = "";
         document.getElementById("discBodyInput").value = "";
         closeModal("newDiscModal");
-        saveState();
+        persistDiscussions();
         renderDiscussion();
     }
 
-    // ===== COMPLETION / CertificateBadge =====
-    function renderCompletion(course) {
+    function renderCompletion() {
         const container = document.getElementById("completionContainer");
-        let total = 0, done = 0;
-        course.modules.forEach(m => m.lessons.forEach(l => {
-            total++;
-            if (completedLessons[l.id]) done++;
-        }));
-        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-        const allDone = pct === 100;
+        const summary = getProgressSummary();
+        const allDone = summary.percent === 100;
 
         if (allDone) {
             container.innerHTML = `
@@ -1241,11 +1220,11 @@
                     <div class="cert-seal"><i class="fa-solid fa-award"></i></div>
                     <h2 class="cert-title">Certificate of Completion</h2>
                     <p class="cert-subtitle">Awarded by Growth Loop Academic Registry</p>
-                    <p class="cert-course-name">${course.title}</p>
+                    <p class="cert-course-name">${GrowthLoopApp.escapeHtml(currentCourse.title)}</p>
                     <div class="cert-meta">
-                        <span><i class="fa-solid fa-barcode"></i> Credential ID: SX-CRT-${activeCourseId}-${Date.now().toString(36).toUpperCase()}</span>
+                        <span><i class="fa-solid fa-barcode"></i> Credential ID: SX-CRT-${activeCourseId}-GL</span>
                         <span><i class="fa-solid fa-calendar-check"></i> Issued: ${new Date().toLocaleDateString()}</span>
-                        <span><i class="fa-solid fa-graduation-cap"></i> Instructor: ${course.instName}</span>
+                        <span><i class="fa-solid fa-graduation-cap"></i> Instructor: ${GrowthLoopApp.escapeHtml(currentCourse.instName)}</span>
                     </div>
                     <div class="cert-actions">
                         <button class="fluent-btn btn-secondary" onclick="alert('Certificate link copied to clipboard!')"><i class="fa-solid fa-share-nodes"></i> Share</button>
@@ -1253,31 +1232,35 @@
                     </div>
                 </div>
             `;
-        } else {
-            container.innerHTML = `
-                <div style="max-width:400px; margin:0 auto;">
-                    <i class="fa-solid fa-lock" style="font-size:48px; color:var(--fg-disabled); margin-bottom:16px;"></i>
-                    <h3 style="font-size:18px; font-weight:700; margin-bottom:8px;">Certificate Locked</h3>
-                    <p style="font-size:13px; color:var(--fg-tertiary); margin-bottom:20px;">Complete all lessons to unlock your certificate.</p>
-                    <div class="progress-bar" style="height:10px; margin-bottom:8px;">
-                        <div class="progress-fill" style="width:${pct}%;"></div>
-                    </div>
-                    <p style="font-size:13px; font-weight:700;">${done}/${total} lessons completed (${pct}%)</p>
-                    <button class="fluent-btn btn-primary" style="margin-top:16px;" onclick="markAllComplete()">
-                        <i class="fa-solid fa-check-double"></i> Mark All Lessons Complete (Demo)
-                    </button>
-                </div>
-            `;
+            return;
         }
+
+        container.innerHTML = `
+            <div style="max-width:400px; margin:0 auto;">
+                <i class="fa-solid fa-lock" style="font-size:48px; color:var(--fg-disabled); margin-bottom:16px;"></i>
+                <h3 style="font-size:18px; font-weight:700; margin-bottom:8px;">Certificate Locked</h3>
+                <p style="font-size:13px; color:var(--fg-tertiary); margin-bottom:20px;">Complete all lessons to unlock your certificate.</p>
+                <div class="progress-bar" style="height:10px; margin-bottom:8px;">
+                    <div class="progress-fill" style="width:${summary.percent}%;"></div>
+                </div>
+                <p style="font-size:13px; font-weight:700;">${summary.done}/${summary.total} lessons completed (${summary.percent}%)</p>
+                <button class="fluent-btn btn-primary" style="margin-top:16px;" onclick="markAllComplete()">
+                    <i class="fa-solid fa-check-double"></i> Mark All Lessons Complete (Demo)
+                </button>
+            </div>
+        `;
     }
 
     function markAllComplete() {
-        const course = courseDatabase[activeCourseId];
-        course.modules.forEach(m => m.lessons.forEach(l => {
-            completedLessons[l.id] = true;
-        }));
-        saveState();
-        renderAll();
+        currentCourse.modules.forEach((module) => {
+            module.lessons.forEach((lesson) => {
+                completedLessons[lesson.id] = true;
+                GrowthLoopApp.setLessonCompleted(activeCourseId, lesson.id, true);
+            });
+        });
+        renderCurriculum();
+        renderCompletion();
+        updateProgress();
     }
 </script>
 </body>
