@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Growth Loop student dashboard." name="description"/>
+<title>Growth Loop | Student Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="../public/manifest.json" rel="manifest"/>
+<link href="../ergonomics.css" rel="stylesheet"/>
+<script src="../ergonomics.js"></script>
+<script src="../public/app.js"></script>
+<script src="../public/pwa.js"></script>
+<style>
+    :root {
+        --brand: #1e3a8a;
+        --brand-alt: #2563eb;
+        --premium: #d4a017;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --fg: #111827;
+        --muted: #6b7280;
+        --stroke: #e5e7eb;
+        --header: #111827;
+        --radius: 12px;
+        --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+        --font: "Inter", "Segoe UI", sans-serif;
+    }
+
+    body {
+        margin: 0;
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--fg);
+    }
+
+    .header {
+        height: 60px;
+        background: var(--header);
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 24px;
+    }
+
+    .logo {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .logo i {
+        color: var(--premium);
+    }
+
+    .nav {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: var(--brand);
+        color: #fff;
+    }
+
+    .btn-secondary {
+        background: transparent;
+        border-color: #3b82f6;
+        color: #3b82f6;
+    }
+
+    .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+        display: grid;
+        gap: 24px;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+        color: #fff;
+        border-radius: 18px;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+    }
+
+    .hero h1 {
+        margin: 0 0 10px;
+        font-size: 34px;
+    }
+
+    .hero p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+
+    .stat {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 14px;
+        padding: 16px;
+    }
+
+    .stat strong {
+        display: block;
+        font-size: 26px;
+        margin-bottom: 6px;
+    }
+
+    .section {
+        background: var(--card);
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 24px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .section h2 {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    .muted {
+        color: var(--muted);
+    }
+
+    .courses {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 18px;
+    }
+
+    .course-card {
+        border: 1px solid var(--stroke);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .course-cover {
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+        color: var(--brand);
+        font-size: 38px;
+    }
+
+    .course-body {
+        padding: 16px;
+        display: grid;
+        gap: 10px;
+    }
+
+    .course-body h3 {
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .progress {
+        height: 8px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        overflow: hidden;
+    }
+
+    .progress > div {
+        height: 100%;
+        background: #22c55e;
+    }
+
+    .quick-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .quick-link {
+        padding: 18px;
+        border: 1px solid var(--stroke);
+        border-radius: 14px;
+        text-decoration: none;
+        color: inherit;
+        display: grid;
+        gap: 8px;
+        background: #fff;
+    }
+
+    .quick-link i {
+        color: var(--brand-alt);
+        font-size: 20px;
+    }
+
+    @media (max-width: 860px) {
+        .hero {
+            grid-template-columns: 1fr;
+        }
+
+        .stats,
+        .quick-links {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+<header class="header">
+<a class="logo" href="../index.html">
+<i class="fa-solid fa-graduation-cap"></i>
+<span>Growth Loop</span>
+</a>
+<div class="nav">
+<button class="btn btn-secondary" onclick="GrowthLoopApp.navigateTo('../explore.html')">Explore</button>
+<button class="btn btn-primary" onclick="signOut()">Sign Out</button>
+</div>
+</header>
+<main class="page">
+<section class="hero">
+<div>
+<h1 id="welcomeTitle">Welcome back</h1>
+<p id="welcomeCopy">Continue your latest lessons, review enrolled courses, and jump back into your learning flow.</p>
+</div>
+<div class="stats">
+<div class="stat">
+<strong id="statCourses">0</strong>
+<span>Enrolled Programs</span>
+</div>
+<div class="stat">
+<strong id="statAvg">0%</strong>
+<span>Average Progress</span>
+</div>
+<div class="stat">
+<strong id="statReady">0</strong>
+<span>Ready to Continue</span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-header">
+<div>
+<h2>Continue Learning</h2>
+<div class="muted">Your enrolled courses appear here and route directly back into the learning workspace.</div>
+</div>
+<button class="btn btn-primary" onclick="GrowthLoopApp.navigateTo('../explore.html')">Explore More</button>
+</div>
+<div class="courses" id="coursesGrid"></div>
+</section>
+
+<section class="section">
+<div class="section-header">
+<div>
+<h2>Quick Actions</h2>
+<div class="muted">Move through the full app flow from one place.</div>
+</div>
+</div>
+<div class="quick-links">
+<a class="quick-link" href="../explore.html">
+<i class="fa-solid fa-compass"></i>
+<strong>Explore Programs</strong>
+<span class="muted">Browse all available courses and learning paths.</span>
+</a>
+<a class="quick-link" href="../auth.html?mode=signin">
+<i class="fa-solid fa-user-lock"></i>
+<strong>Account Access</strong>
+<span class="muted">Return to auth and switch roles when needed.</span>
+</a>
+<a class="quick-link" href="instructor.html">
+<i class="fa-solid fa-chalkboard-user"></i>
+<strong>Instructor View</strong>
+<span class="muted">Open the connected instructor dashboard.</span>
+</a>
+</div>
+</section>
+</main>
+<script>
+    function signOut() {
+        GrowthLoopApp.signOut();
+        GrowthLoopApp.navigateTo("../index.html");
+    }
+
+    function renderDashboard() {
+        const session = GrowthLoopApp.getSession();
+        if (!session) {
+            GrowthLoopApp.navigateTo("../auth.html?mode=signin");
+            return;
+        }
+
+        document.getElementById("welcomeTitle").textContent = `Welcome back, ${session.name}`;
+
+        const enrolledCourses = GrowthLoopApp.getEnrolledCourses();
+        const coursesGrid = document.getElementById("coursesGrid");
+
+        if (!enrolledCourses.length) {
+            coursesGrid.innerHTML = `
+                <div class="course-card">
+                    <div class="course-body">
+                        <h3>No enrolled courses yet</h3>
+                        <p class="muted">Start with the explore page, open a course detail page, and enroll to see it here.</p>
+                        <button class="btn btn-primary" onclick="GrowthLoopApp.navigateTo('../explore.html')">Go to Explore</button>
+                    </div>
+                </div>
+            `;
+        } else {
+            coursesGrid.innerHTML = enrolledCourses.map((course) => {
+                const percent = GrowthLoopApp.getCompletionPercent(course.id);
+                return `
+                    <div class="course-card">
+                        <div class="course-cover"><i class="fa-solid ${course.icon}"></i></div>
+                        <div class="course-body">
+                            <h3>${GrowthLoopApp.escapeHtml(course.title)}</h3>
+                            <div class="muted">${course.students} learners · ${course.priceText}</div>
+                            <div class="progress"><div style="width:${percent}%"></div></div>
+                            <div class="muted">${percent}% complete</div>
+                            <div style="display:flex; gap:10px;">
+                                <button class="btn btn-primary" onclick="GrowthLoopApp.navigateTo(GrowthLoopApp.learnUrl(${course.id}))">Continue</button>
+                                <button class="btn btn-secondary" onclick="GrowthLoopApp.navigateTo(GrowthLoopApp.detailUrl(${course.id}))">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        const percents = enrolledCourses.map((course) => GrowthLoopApp.getCompletionPercent(course.id));
+        const average = percents.length ? Math.round(percents.reduce((sum, value) => sum + value, 0) / percents.length) : 0;
+        document.getElementById("statCourses").textContent = String(enrolledCourses.length);
+        document.getElementById("statAvg").textContent = `${average}%`;
+        document.getElementById("statReady").textContent = String(enrolledCourses.filter((course) => GrowthLoopApp.getCompletionPercent(course.id) < 100).length);
+    }
+
+    window.addEventListener("DOMContentLoaded", renderDashboard);
+</script>
+</body>
+</html>

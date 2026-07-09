@@ -548,7 +548,7 @@
 <!-- Ergonomics Guidelines -->
 <link href="ergonomics.css" rel="stylesheet"/>
 <script src="ergonomics.js"></script>
-<link href="public/manifest.json" rel="manifest"/><script src="public/pwa.js"></script></head>
+<link href="public/manifest.json" rel="manifest"/><script src="public/app.js"></script><script src="public/pwa.js"></script></head>
 <body>
 <header class="fluent-header">
 <div class="header-left">
@@ -558,7 +558,7 @@
 </a>
 <ul class="header-menu">
 <li><a class="header-menu-link" href="explore.html">Explore</a></li>
-<li><a class="header-menu-link" href="#">Programs</a></li>
+<li><a class="header-menu-link" href="index.html#courses-section">Programs</a></li>
 <li><a class="header-menu-link" href="#">Enterprise</a></li>
 <li><a class="header-menu-link" href="dashboard/student.html">Dashboard</a></li>
 <li><a class="header-menu-link" href="dashboard/instructor.html">Instructor</a></li>
@@ -568,7 +568,7 @@
 <button class="theme-toggle-btn" id="themeToggle" title="Toggle Dark/Light Mode">
 <i class="fa-solid fa-moon"></i>
 </button>
-<button class="fluent-btn btn-secondary" onclick="window.location.href='dashboard/student.html'" style="border-color: #FFFFFF; color: #FFFFFF;">Sign In</button>
+<button class="fluent-btn btn-secondary" onclick="GrowthLoopApp.navigateTo(GrowthLoopApp.authUrl('signin'))" style="border-color: #FFFFFF; color: #FFFFFF;">Sign In</button>
 </div>
 </header>
 <!-- Course Hero Section -->
@@ -793,7 +793,7 @@
 <div style="font-size:12px; color:var(--brand-success-base); font-weight:600;">
 <i class="fa-solid fa-clock"></i> Limited promotion tier: 2 days left
                         </div>
-<button class="fluent-btn btn-premium" onclick="window.location.href='learn.html'" style="font-weight:700;">ENROLL IN COURSE</button>
+<button class="fluent-btn btn-premium" onclick="handlePurchase()" style="font-weight:700;">ENROLL IN COURSE</button>
 <button class="fluent-btn btn-secondary" onclick="alert('Added to wishlist!')">Add to wishlist</button>
 <ul class="enroll-bullets">
 <li><i class="fa-solid fa-video"></i> 24 hours of interactive lessons</li>
@@ -822,18 +822,16 @@
 </div>
 <!-- JS Logic -->
 <script>
-        // Mock Course Database (synchronized)
-        let courseDatabase = {};
-    let activeCourseId = 1;
+        let activeCourseId = 1;
 
-        // Dark/Light Theme
         const body = document.body;
         const themeToggleBtn = document.getElementById('themeToggle');
-        
+
         if (localStorage.getItem('theme') === 'dark') {
             body.classList.add('dark');
             themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
         }
+
         themeToggleBtn.addEventListener('click', () => {
             body.classList.toggle('dark');
             if (body.classList.contains('dark')) {
@@ -845,159 +843,105 @@
             }
         });
 
-        // Load Course details from ID
         window.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
-            const courseId = parseInt(params.get('id')) || 1;
-            
-            fetch(`api/courses/${courseId}`)
-                .then(res => {
-                    if (!res.ok) throw new Error('Course not found');
-                    return res.json();
-                })
-                .then(course => {
-                    course.desc = course.description || course.desc || '';
-                    courseDatabase[courseId] = course;
-                    activeCourseId = courseId;
-                    populateCourseDetails(course);
-                })
-                .catch(err => {
-                    console.error('Error loading course details:', err);
-                    alert('Failed to load course details from database: ' + err.message);
-                });
-        });
+            activeCourseId = parseInt(params.get('id'), 10) || 1;
+            const course = GrowthLoopApp.getCourseById(activeCourseId);
 
-        function escapeHtml(text) {
-            if (!text) return '';
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
+            if (!course) {
+                GrowthLoopApp.navigateTo('explore.html');
+                return;
+            }
+
+            populateCourseDetails(course);
+        });
 
         function populateCourseDetails(course) {
             document.getElementById('breadCourseName').textContent = course.title;
             document.getElementById('heroTitle').textContent = course.title;
-            document.getElementById('heroDesc').textContent = course.desc;
-            document.getElementById('heroRating').innerHTML = `★ ★ ★ ★ ★ ${course.rating || '0.0'}`;
-            document.getElementById('ratingNum').textContent = course.rating || '0.0';
-            document.getElementById('heroStudents').textContent = course.students || '0';
-            
-            document.getElementById('currPrice').textContent = course.priceText || (course.price == 0 ? 'Free' : '$' + course.price);
+            document.getElementById('heroDesc').textContent = course.description;
+            document.getElementById('heroRating').innerHTML = `★★★★★ ${course.rating.toFixed(1)}`;
+            document.getElementById('ratingNum').textContent = course.rating.toFixed(1);
+            document.getElementById('heroStudents').textContent = course.students;
+            document.getElementById('currPrice').textContent = course.priceText;
             document.getElementById('oldPrice').textContent = course.oldPriceText || '';
             document.getElementById('discountPct').textContent = course.discount || '';
+            document.getElementById('instName').textContent = course.instName;
+            document.getElementById('instTitle').textContent = course.instTitle;
+            document.getElementById('instAvatar').innerHTML = `<i class="fa-solid ${course.instIcon}"></i>`;
 
-            document.getElementById('instName').textContent = course.instName || 'Anika Patel';
-            document.getElementById('instTitle').textContent = course.instTitle || 'Growth Loop Instructor';
-            
-            const instIcon = course.instIcon || 'fa-user-gear';
-            document.getElementById('instAvatar').innerHTML = `<i class="fa-solid ${instIcon}"></i>`;
-            
-            // Render outcomes
-            const outcomesGrid = document.getElementById('outcomesGrid');
-            if (outcomesGrid) {
-                if (course.outcomes && course.outcomes.length > 0) {
-                    outcomesGrid.innerHTML = course.outcomes.map(out => `
-                        <div class="outcome-item">
-                            <i class="fa-solid fa-check outcome-icon"></i>
-                            <span>${escapeHtml(out)}</span>
-                        </div>
-                    `).join('');
-                } else {
-                    outcomesGrid.innerHTML = `
-                        <div class="outcome-item">
-                            <i class="fa-solid fa-check outcome-icon"></i>
-                            <span>Master the core concepts of this curriculum step-by-step.</span>
-                        </div>
-                    `;
-                }
-            }
-            
-            // Render requirements
-            const requirementsList = document.getElementById('requirementsList');
-            if (requirementsList) {
-                if (course.requirements && course.requirements.length > 0) {
-                    requirementsList.innerHTML = course.requirements.map(req => `
-                        <li>${escapeHtml(req)}</li>
-                    `).join('');
-                } else {
-                    requirementsList.innerHTML = `
-                        <li>No prior experience required; we cover fundamentals in week 1.</li>
-                    `;
-                }
-            }
-            
-            // Render syllabus modules
-            const syllabusAccordion = document.getElementById('syllabusAccordion');
-            if (syllabusAccordion && course.modules) {
-                syllabusAccordion.innerHTML = course.modules.map((m, idx) => {
-                    const lessonsHtml = (m.lessons || []).map(l => `
-                        <li class="lesson-item">
-                            <span>${escapeHtml(l.title)}</span>
-                            <span>${escapeHtml(l.duration || '10:00')}</span>
-                        </li>
-                    `).join('');
-                    
-                    return `
-                        <div class="syllabus-module">
-                            <button class="module-header" onclick="toggleModule(this)">
-                                <span>Module ${idx + 1}: ${escapeHtml(m.title)}</span>
-                                <i class="fa-solid fa-chevron-down"></i>
-                            </button>
-                            <div class="module-body">
-                                <ul class="lesson-list">
-                                    ${lessonsHtml}
-                                </ul>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
+            document.getElementById('outcomesGrid').innerHTML = course.outcomes.map(outcome => `
+                <div class="outcome-item">
+                    <i class="fa-solid fa-check outcome-icon"></i>
+                    <span>${GrowthLoopApp.escapeHtml(outcome)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('requirementsList').innerHTML = course.requirements.map(requirement => `
+                <li>${GrowthLoopApp.escapeHtml(requirement)}</li>
+            `).join('');
+
+            document.getElementById('syllabusAccordion').innerHTML = course.modules.map((module, index) => `
+                <div class="syllabus-module">
+                    <button class="module-header" onclick="toggleModule(this)">
+                        <span>Module ${index + 1}: ${GrowthLoopApp.escapeHtml(module.title)}</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="module-body">
+                        <ul class="lesson-list">
+                            ${module.lessons.map(lesson => `
+                                <li class="lesson-item">
+                                    <span>${GrowthLoopApp.escapeHtml(lesson.title)}</span>
+                                    <span>${GrowthLoopApp.escapeHtml(lesson.duration)}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
         }
-        // Syllabus accordions
+
         function toggleModule(btn) {
-            const body = btn.nextElementSibling;
+            const content = btn.nextElementSibling;
             const icon = btn.querySelector('i');
-            
-            if (body.style.maxHeight) {
-                body.style.maxHeight = null;
-                body.style.paddingTop = null;
-                icon.className = "fa-solid fa-chevron-down";
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                content.style.paddingTop = null;
+                icon.className = 'fa-solid fa-chevron-down';
             } else {
-                body.style.maxHeight = body.scrollHeight + "px";
-                body.style.paddingTop = "10px";
-                icon.className = "fa-solid fa-chevron-up";
+                content.style.maxHeight = content.scrollHeight + 'px';
+                content.style.paddingTop = '10px';
+                icon.className = 'fa-solid fa-chevron-up';
             }
         }
 
-        // FAQ accordion
         function toggleFaq(btn) {
             const ans = btn.nextElementSibling;
             const icon = btn.querySelector('i');
             if (ans.style.maxHeight) {
                 ans.style.maxHeight = null;
                 ans.style.paddingTop = null;
-                icon.className = "fa-solid fa-plus";
+                icon.className = 'fa-solid fa-plus';
             } else {
-                ans.style.maxHeight = ans.scrollHeight + "px";
-                ans.style.paddingTop = "10px";
-                icon.className = "fa-solid fa-minus";
+                ans.style.maxHeight = ans.scrollHeight + 'px';
+                ans.style.paddingTop = '10px';
+                icon.className = 'fa-solid fa-minus';
             }
         }
 
-        // Video modal
         function openVideoModal() {
             document.getElementById('videoModal').style.display = 'flex';
         }
+
         function closeVideoModal(e) {
             if (e.target.id === 'videoModal' || e.target.classList.contains('close-modal-btn') || e.target.closest('.close-modal-btn')) {
                 document.getElementById('videoModal').style.display = 'none';
             }
         }
 
-        // Purchase redirection
         function handlePurchase() {
-            alert('Welcome! Launching your learning workspace...');
-            window.location.href = `learn.html?id=${activeCourseId}`;
+            GrowthLoopApp.enrollInCourse(activeCourseId);
+            GrowthLoopApp.navigateTo(GrowthLoopApp.learnUrl(activeCourseId));
         }
     </script>
 </body>

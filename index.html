@@ -1515,13 +1515,13 @@
 <!-- Ergonomics Guidelines -->
 <link href="ergonomics.css" rel="stylesheet"/>
 <script src="ergonomics.js"></script>
-<link href="public/manifest.json" rel="manifest"/><script src="public/pwa.js"></script></head>
+<link href="public/manifest.json" rel="manifest"/><script src="public/app.js"></script><script src="public/pwa.js"></script></head>
 <body>
 <div class="app-container">
 <!-- 1. Navbar -->
 <header class="fluent-header">
 <div class="header-left">
-<a class="logo-container" href="#">
+<a class="logo-container" href="index.html">
 <i class="fa-solid fa-graduation-cap logo-icon"></i>
 <span>Growth Loop</span>
 </a>
@@ -1565,16 +1565,16 @@
 <button class="theme-toggle-btn" id="themeToggle" title="Toggle Dark/Light Mode">
 <i class="fa-solid fa-moon"></i>
 </button>
-<button class="fluent-btn btn-secondary" onclick="openModal('signin')">Sign In</button>
-<button class="fluent-btn btn-primary" onclick="openModal('signup')">Join Free</button>
+<button class="fluent-btn btn-secondary" onclick="GrowthLoopApp.navigateTo(GrowthLoopApp.authUrl('signin'))">Sign In</button>
+<button class="fluent-btn btn-primary" onclick="GrowthLoopApp.navigateTo(GrowthLoopApp.authUrl('signup'))">Join Free</button>
 </div>
 </header>
 <!-- Mobile Navigation Dropdown -->
 <nav class="mobile-nav" id="mobileNav">
-<a class="mobile-nav-link" href="#">Computer Science</a>
-<a class="mobile-nav-link" href="#">Artificial Intelligence</a>
-<a class="mobile-nav-link" href="#">Web Technologies</a>
-<a class="mobile-nav-link" href="#">Data Science</a>
+<a class="mobile-nav-link" href="explore.html?q=computer%20science">Computer Science</a>
+<a class="mobile-nav-link" href="explore.html?q=ai">Artificial Intelligence</a>
+<a class="mobile-nav-link" href="explore.html?q=web">Web Technologies</a>
+<a class="mobile-nav-link" href="explore.html?q=data">Data Science</a>
 <div class="mobile-nav-divider"></div>
 <a class="mobile-nav-link" href="#">Micro-credentials</a>
 <a class="mobile-nav-link" href="#">Executive Certifications</a>
@@ -1583,8 +1583,8 @@
 <a class="mobile-nav-link" href="dashboard/student.html"><i class="fa-solid fa-chart-line"></i> Student Dashboard</a>
 <a class="mobile-nav-link" href="dashboard/instructor.html"><i class="fa-solid fa-chalkboard-user"></i> Instructor Studio</a>
 <div class="mobile-nav-divider"></div>
-<a class="mobile-nav-link" href="#" onclick="openModal('signin')">Sign In</a>
-<a class="mobile-nav-link" href="#" onclick="openModal('signup')">Join Free →</a>
+<a class="mobile-nav-link" href="auth.html?mode=signin">Sign In</a>
+<a class="mobile-nav-link" href="auth.html?mode=signup">Join Free →</a>
 </nav>
 <!-- 2. Hero Section -->
 <section class="fluent-hero">
@@ -1677,9 +1677,9 @@
 <!-- 5. Featured Courses -->
 <section class="section-padding" id="courses-section" style="background-color: var(--bg-level2);">
 <div class="fluent-grid">
-<div class="section-header">
+<div class="section-header" style="cursor: pointer;" onclick="GrowthLoopApp.navigateTo('explore.html')">
 <h2 class="section-title">Featured Learning Programs</h2>
-<p class="section-subtitle">Join certified programs mentored by industry leaders and university professors.</p>
+<p class="section-subtitle">Join certified programs mentored by industry leaders and university professors. Tap this section to explore all programs.</p>
 </div>
 <div class="courses-grid" id="coursesGrid"></div>
 </div>
@@ -2038,7 +2038,7 @@
 <div class="fluent-grid">
 <div class="footer-grid">
 <div class="footer-branding">
-<a class="logo-container" href="#">
+<a class="logo-container" href="index.html">
 <i class="fa-solid fa-graduation-cap logo-icon"></i>
 <span style="color: #FFFFFF;">Growth Loop</span>
 </a>
@@ -2184,14 +2184,8 @@
     const enrollCourseName = document.getElementById('enrollCourseName');
 
     function openModal(type, extra = '') {
-        if (type === 'signin') {
-            modalTitle.textContent = 'Sign In to Growth Loop';
-            authBtn.textContent = 'Sign In';
-            authModal.style.display = 'flex';
-        } else if (type === 'signup') {
-            modalTitle.textContent = 'Join Growth Loop Free';
-            authBtn.textContent = 'Create Account';
-            authModal.style.display = 'flex';
+        if (type === 'signin' || type === 'signup') {
+            GrowthLoopApp.navigateTo(GrowthLoopApp.authUrl(type));
         } else if (type === 'enroll') {
             enrollCourseName.textContent = extra;
             enrollModal.style.display = 'flex';
@@ -2205,15 +2199,13 @@
 
     function handleAuth(e) {
         e.preventDefault();
-        alert('Authentication successful! Welcome to Growth Loop.');
         closeModal();
-        window.location.href = 'dashboard/student.html';
+        GrowthLoopApp.navigateTo(GrowthLoopApp.authUrl('signin'));
     }
 
     function confirmEnrollment() {
-        alert('Thank you! Redirecting to secure checkout payment gateway.');
         closeModal();
-        window.location.href = 'dashboard/student.html';
+        GrowthLoopApp.navigateTo('explore.html');
     }
 
     // Tab control
@@ -2346,14 +2338,7 @@
 
     // Course filter chips
     function filterCourses(category) {
-        const cards = document.querySelectorAll('#coursesGrid .fluent-card');
-        cards.forEach(card => {
-            if (category === 'all' || card.getAttribute('data-category') === category) {
-                card.style.display = 'flex';
-            } else {
-                card.style.display = 'none';
-            }
-        });
+        GrowthLoopApp.navigateTo(GrowthLoopApp.exploreUrl(category));
     }
 
     // Search synchronization
@@ -2398,60 +2383,32 @@
 
     // Load featured courses from API
     function loadFeaturedCourses() {
-        fetch('api/courses')
-            .then(res => res.ok ? res.json() : [])
-            .then(data => {
-                const coursesGrid = document.getElementById('coursesGrid');
-                if (!coursesGrid) return;
-                
-                // Show approved/published courses only
-                const approved = data.filter(c => c.status === 'approved' || c.status === 'Published');
-                
-                if (approved.length === 0) {
-                    coursesGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--fg-tertiary);">No courses available.</div>';
-                    return;
-                }
-                
-                coursesGrid.innerHTML = approved.map(course => {
-                    const isPremium = course.isPremium == 1 || course.is_premium == 1 || parseFloat(course.price || 0) >= 100;
-                    const cardClass = isPremium ? 'fluent-card premium' : 'fluent-card';
-                    const badgeHtml = isPremium ? '<span class="badge-premium">Premium</span>' : '';
-                    
-                    const icon = course.icon || 'fa-book';
-                    const rating = parseFloat(course.rating || 0).toFixed(1);
-                    const starsStr = '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating));
-                    const priceText = course.price_text || (parseFloat(course.price) === 0 ? 'Free' : '$' + course.price);
-                    const category = course.category || course.category_code || 'web';
-                    
-                    return `
-                        <div class="${cardClass}" data-category="${category}">
-                            ${badgeHtml}
-                            <div class="card-img-box">
-                                <i class="fa-solid ${icon}"></i>
-                            </div>
-                            <div class="card-meta">
-                                <span class="card-rating">${starsStr} ${rating > 0 ? rating : '—'}</span>
-                                <span>${course.students || '0'} Students</span>
-                            </div>
-                            <h3 class="card-title">${escapeHtml(course.title)}</h3>
-                            <div class="card-footer">
-                                <span class="course-price">${priceText}</span>
-                                <button class="fluent-btn ${isPremium ? 'btn-premium' : 'btn-primary'}" onclick="window.location.href='explore.html'" style="padding: 4px 10px; font-size: 12px;">Enroll</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            })
-            .catch(err => {
-                console.error('Error loading featured courses:', err);
-            });
-    }
+        const coursesGrid = document.getElementById('coursesGrid');
+        if (!coursesGrid) {
+            return;
+        }
 
-    function escapeHtml(text) {
-        if (!text) return '';
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
+        const featured = GrowthLoopApp.getFeaturedCourses(3);
+        coursesGrid.innerHTML = featured.map(course => {
+            const isPremium = course.price > 0;
+            return `
+                <div class="${isPremium ? 'fluent-card premium' : 'fluent-card'}" data-category="${course.category}" onclick="GrowthLoopApp.navigateTo('explore.html')" style="cursor: pointer;">
+                    ${isPremium ? '<span class="badge-premium">Premium</span>' : ''}
+                    <div class="card-img-box">
+                        <i class="fa-solid ${course.icon}"></i>
+                    </div>
+                    <div class="card-meta">
+                        <span class="card-rating">★★★★★ ${course.rating.toFixed(1)}</span>
+                        <span>${course.students} Students</span>
+                    </div>
+                    <h3 class="card-title">${GrowthLoopApp.escapeHtml(course.title)}</h3>
+                    <div class="card-footer">
+                        <span class="course-price">${course.priceText}</span>
+                        <button class="fluent-btn ${isPremium ? 'btn-premium' : 'btn-primary'}" onclick="event.stopPropagation(); GrowthLoopApp.navigateTo('explore.html')" style="padding: 4px 10px; font-size: 12px;">Explore</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
     }
 
     window.addEventListener('DOMContentLoaded', loadFeaturedCourses);

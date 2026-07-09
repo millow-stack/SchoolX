@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Growth Loop instructor dashboard." name="description"/>
+<title>Growth Loop | Instructor Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="../public/manifest.json" rel="manifest"/>
+<link href="../ergonomics.css" rel="stylesheet"/>
+<script src="../ergonomics.js"></script>
+<script src="../public/app.js"></script>
+<script src="../public/pwa.js"></script>
+<style>
+    :root {
+        --brand: #1e3a8a;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --fg: #111827;
+        --muted: #6b7280;
+        --stroke: #e5e7eb;
+        --header: #111827;
+        --premium: #d4a017;
+        --radius: 14px;
+        --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+        --font: "Inter", "Segoe UI", sans-serif;
+    }
+
+    body {
+        margin: 0;
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--fg);
+    }
+
+    .header {
+        height: 60px;
+        background: var(--header);
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 24px;
+    }
+
+    .logo {
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+    }
+
+    .logo i {
+        color: var(--premium);
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: var(--brand);
+        color: #fff;
+    }
+
+    .btn-secondary {
+        background: transparent;
+        border-color: #3b82f6;
+        color: #3b82f6;
+    }
+
+    .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+        display: grid;
+        gap: 24px;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        color: #fff;
+        border-radius: 18px;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+    }
+
+    .hero h1 {
+        margin: 0 0 10px;
+        font-size: 32px;
+        grid-column: 1 / -1;
+    }
+
+    .panel {
+        background: var(--card);
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 24px;
+    }
+
+    .panel h2 {
+        margin: 0 0 8px;
+        font-size: 22px;
+    }
+
+    .muted {
+        color: var(--muted);
+    }
+
+    .course-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .course-row {
+        border: 1px solid var(--stroke);
+        border-radius: var(--radius);
+        padding: 18px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .course-row h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+    }
+
+    .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .kpi {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 16px;
+    }
+
+    .kpi strong {
+        display: block;
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    @media (max-width: 860px) {
+        .hero,
+        .kpis {
+            grid-template-columns: 1fr;
+        }
+
+        .course-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+<header class="header">
+<a class="logo" href="../index.html">
+<i class="fa-solid fa-graduation-cap"></i>
+<span>Growth Loop</span>
+</a>
+<div class="actions">
+<button class="btn btn-secondary" onclick="GrowthLoopApp.navigateTo('../explore.html')">Explore</button>
+<button class="btn btn-primary" onclick="signOut()">Sign Out</button>
+</div>
+</header>
+<main class="page">
+<section class="hero">
+<h1 id="heroTitle">Instructor Studio</h1>
+<div class="kpi">
+<strong id="totalCourses">0</strong>
+<span>Programs in Catalog</span>
+</div>
+<div class="kpi">
+<strong id="totalLearners">0</strong>
+<span>Total Learners</span>
+</div>
+<div class="kpi">
+<strong id="avgRating">0.0</strong>
+<span>Average Rating</span>
+</div>
+</section>
+
+<section class="panel">
+<h2>Published Programs</h2>
+<div class="muted">These are the connected program pages available in the app. Each one routes into `detail.html` and `learn.html`.</div>
+<div class="course-list" id="courseList"></div>
+</section>
+
+<section class="panel">
+<h2>Teaching Workflow</h2>
+<div class="muted">Use the linked pages to verify the full student journey and the admin oversight view.</div>
+<div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
+<button class="btn btn-primary" onclick="GrowthLoopApp.navigateTo('../explore.html')">Open Explore</button>
+<button class="btn btn-secondary" onclick="GrowthLoopApp.navigateTo('student.html')">Student Dashboard</button>
+<button class="btn btn-secondary" onclick="GrowthLoopApp.navigateTo('admin.html')">Admin Console</button>
+</div>
+</section>
+</main>
+<script>
+    function signOut() {
+        GrowthLoopApp.signOut();
+        GrowthLoopApp.navigateTo("../index.html");
+    }
+
+    function parseStudents(label) {
+        const clean = String(label).replace("+", "").toLowerCase();
+        if (clean.endsWith("k")) {
+            return Math.round(parseFloat(clean) * 1000);
+        }
+        return parseInt(clean, 10) || 0;
+    }
+
+    function renderInstructorView() {
+        const session = GrowthLoopApp.getSession();
+        if (session && session.role === "instructor") {
+            document.getElementById("heroTitle").textContent = `Instructor Studio · ${session.name}`;
+        }
+
+        const courses = GrowthLoopApp.getCourses();
+        document.getElementById("totalCourses").textContent = String(courses.length);
+        document.getElementById("totalLearners").textContent = String(courses.reduce((sum, course) => sum + parseStudents(course.students), 0));
+        document.getElementById("avgRating").textContent = (courses.reduce((sum, course) => sum + course.rating, 0) / courses.length).toFixed(1);
+
+        document.getElementById("courseList").innerHTML = courses.map((course) => `
+            <div class="course-row">
+                <div>
+                    <h3>${GrowthLoopApp.escapeHtml(course.title)}</h3>
+                    <div class="meta">
+                        <span><i class="fa-solid fa-users"></i> ${course.students}</span>
+                        <span><i class="fa-solid fa-signal"></i> ${GrowthLoopApp.escapeHtml(course.difficulty)}</span>
+                        <span><i class="fa-solid fa-star"></i> ${course.rating.toFixed(1)}</span>
+                        <span><i class="fa-solid fa-tag"></i> ${GrowthLoopApp.escapeHtml(course.priceText)}</span>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="btn btn-secondary" onclick="GrowthLoopApp.navigateTo(GrowthLoopApp.detailUrl(${course.id}))">View Details</button>
+                    <button class="btn btn-primary" onclick="previewLearn(${course.id})">Preview Learn</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function previewLearn(courseId) {
+        GrowthLoopApp.enrollInCourse(courseId);
+        GrowthLoopApp.navigateTo(GrowthLoopApp.learnUrl(courseId));
+    }
+
+    window.addEventListener("DOMContentLoaded", renderInstructorView);
+</script>
+</body>
+</html>
